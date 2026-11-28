@@ -360,7 +360,7 @@
       "title": "Dự Án Học Phần",
       "items": [
         {
-          "num": "01 · Đồ Án Chuyên Ngành IT",
+          "num": "01 · Đồ Án Chuyên Ngành Công nghệ thông tin",
           "name": "Secure Conversation AI with Guardrails",
           "cat": "Đồ Án Chuyên Ngành IT",
           "statusId": "SYS::AI_SECURE",
@@ -380,7 +380,7 @@
         },
         {
           "num": "02 · Đồ án Cơ Sở Công nghệ thông tin",
-          "name": "Nginx Reverse Proxy & Web Server Cluster",
+          "name": "THIẾT KẾ HẠ TẦNG MẠNG VÀ TRIỂN KHAI GIẢI PHÁP CÂN BẰNG TẢI CHO HỆ THỐNG WEB DOANH NGHIỆP SỬ DỤNG NGINX",
           "cat": "Đồ án Cơ Sở",
           "statusId": "SYS::LINUX_NET",
           "bullets": [
