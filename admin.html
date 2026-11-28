@@ -122,6 +122,22 @@
   }
   .add-btn:hover{background:rgba(26,188,156,0.08);}
 
+  /* Gallery uploader */
+  .gal-item{
+    display:flex; gap:12px; align-items:center;
+    border:1px dashed rgba(26,188,156,0.4); background:var(--panel);
+    padding:8px 12px; margin-bottom:10px;
+  }
+  .gal-item img{height:48px; width:72px; object-fit:contain; background:#fff; border:1px solid var(--border);}
+  .gal-item span{flex:1; font-size:12px; word-break:break-all;}
+  .gal-upload{
+    display:block; width:100%; padding:14px; text-align:center; cursor:pointer;
+    border:2px dashed var(--teal); color:var(--teal-dk); font-weight:700; font-size:13px;
+    letter-spacing:0.04em; background:rgba(26,188,156,0.05);
+  }
+  .gal-upload:hover{background:rgba(26,188,156,0.12);}
+  .gal-upload input{display:none;}
+
   .hint{font-size:12px; color:var(--muted); margin-top:4px;}
   footer.admin-footer{text-align:center; padding:30px; font-size:12px; color:var(--muted);}
 </style>
@@ -205,7 +221,8 @@ const DEFAULT_DATA = {
     "qrZaloUrl": "https://raw.githubusercontent.com/LeHuuTri-8386/LeHuuTri_Review_Profile/57554eadbb2f4c47c02d5ee9603fe0f4d573934c/QR_Zalo.jpg",
     "phone": "0327 391 720",
     "dob": "27/02/2004",
-    "email": "trile.1036@gmail.com"
+    "email": "trile.1036@gmail.com",
+    "gallery": ["cert-cybersecurity.jpg", "cert-networking-basics.jpg"]
   },
   "en": {
     "nav": {
@@ -244,46 +261,18 @@ const DEFAULT_DATA = {
       ]
     },
     "stats": [
-      {
-        "num": "4",
-        "suffix": "+",
-        "label": "Years Study"
-      },
-      {
-        "num": "3",
-        "suffix": "+",
-        "label": "Projects"
-      },
-      {
-        "num": "5",
-        "suffix": "mo",
-        "label": "Internship"
-      },
-      {
-        "num": "8",
-        "suffix": "+",
-        "label": "Technologies"
-      }
+      { "num": "4", "suffix": "+", "label": "Years Study" },
+      { "num": "3", "suffix": "+", "label": "Projects" },
+      { "num": "5", "suffix": "mo", "label": "Internship" },
+      { "num": "8", "suffix": "+", "label": "Technologies" }
     ],
     "skills": {
       "eyebrow": "What I Know",
       "title": "Skills",
       "items": [
-        {
-          "icon": "☁",
-          "name": "AWS",
-          "level": 2
-        },
-        {
-          "icon": "🐧",
-          "name": "Linux Server Administration",
-          "level": 2
-        },
-        {
-          "icon": "🔌",
-          "name": "Cisco Device Configuration",
-          "level": 2
-        }
+        { "icon": "☁", "name": "AWS", "level": 2 },
+        { "icon": "🐧", "name": "Linux Server Administration", "level": 2 },
+        { "icon": "🔌", "name": "Cisco Device Configuration", "level": 2 }
       ]
     },
     "strengths": {
@@ -300,37 +289,19 @@ const DEFAULT_DATA = {
       "title": "Experience",
       "items": [
         {
-          "date": "2026",
-          "org": "Green TG",
-          "role": "IT Support Intern",
+          "date": "2026", "org": "Green TG", "role": "IT Support Intern",
           "desc": "IT Support Intern – Công Ty TNHH Green TG – 3 months (2026)",
-          "tags": [
-            "IT Support",
-            "Green TG",
-            "3 Months"
-          ]
+          "tags": ["IT Support", "Green TG", "3 Months"]
         },
         {
-          "date": "2026",
-          "org": "365EJSC",
-          "role": "Backend Developer Intern",
+          "date": "2026", "org": "365EJSC", "role": "Backend Developer Intern",
           "desc": "Backend Developer Intern – 365EJSC – 2 months",
-          "tags": [
-            "Backend",
-            "C#",
-            "2 Months"
-          ]
+          "tags": ["Backend", "C#", "2 Months"]
         },
         {
-          "date": "01/2022",
-          "org": "HUTECH",
-          "role": "Student — Computer Networks",
+          "date": "01/2022", "org": "HUTECH", "role": "Student — Computer Networks",
           "desc": "Computer Networks major at HUTECH from January 2022 to April 2026. Focused on Linux administration, Cisco configuration, AWS cloud computing, and practical Python programming.",
-          "tags": [
-            "HUTECH",
-            "Networking",
-            "2022 – 2026"
-          ]
+          "tags": ["HUTECH", "Networking", "2022 – 2026"]
         }
       ]
     },
@@ -349,13 +320,7 @@ const DEFAULT_DATA = {
             "Built logging and monitoring systems to oversee and optimize security performance",
             "Deployed the solution as a containerized application on AWS EC2 cloud infrastructure"
           ],
-          "stack": [
-            "Python",
-            "Claude 3.5",
-            "AWS EC2",
-            "Docker",
-            "Guardrails AI"
-          ]
+          "stack": ["Python", "Claude 3.5", "AWS EC2", "Docker", "Guardrails AI"]
         },
         {
           "num": "02 · Linux Operating System",
@@ -367,13 +332,7 @@ const DEFAULT_DATA = {
             "High Availability & Load Balancing — distributes traffic to Server 1 and Server 2 to ensure high availability",
             "Centralized Services: integrates infrastructure services such as DHCP, DNS, and FTP on a single gateway/proxy"
           ],
-          "stack": [
-            "Linux",
-            "Nginx",
-            "DHCP",
-            "DNS",
-            "FTP"
-          ]
+          "stack": ["Linux", "Nginx", "DHCP", "DNS", "FTP"]
         },
         {
           "num": "03 · Cloud Computing",
@@ -384,11 +343,7 @@ const DEFAULT_DATA = {
             "Securing Access: implemented monitoring and security controls",
             "Deployed AWS login monitoring using Cloud Trail and CloudWatch to detect failed logins and automatically alert administrators to prevent unauthorized access"
           ],
-          "stack": [
-            "AWS CloudTrail",
-            "CloudWatch",
-            "IAM"
-          ]
+          "stack": ["AWS CloudTrail", "CloudWatch", "IAM"]
         }
       ]
     },
@@ -397,23 +352,13 @@ const DEFAULT_DATA = {
       "title": "Contact",
       "certEye": "Certifications",
       "contInfoEye": "Contact Info",
-      "labels": {
-        "phone": "Phone",
-        "email": "Email",
-        "address": "Address"
-      },
+      "labels": { "phone": "Phone", "email": "Email", "address": "Address" },
       "addressFull": "Hoang Van Thu Street, Ward 2, Tan Binh District, Ho Chi Minh City",
       "certs": [
-        {
-          "icon": "🏆",
-          "name": "IT Talent Search 2025 — 10th Edition",
-          "sub": "01/2026 · Participated — Certified by the Faculty"
-        },
-        {
-          "icon": "🌐",
-          "name": "VSTEP English Certificate (B1)",
-          "sub": "Foreign Language"
-        }
+        { "icon": "🏆", "name": "IT Talent Search 2025 — 10th Edition", "sub": "01/2026 · Participated — Certified by the Faculty" },
+        { "icon": "🌐", "name": "VSTEP English Certificate (B1)", "sub": "Foreign Language" },
+        { "icon": "🛡", "name": "Introduction to Cybersecurity", "sub": "Cisco Networking Academy · HUTECH · 17 Nov 2026" },
+        { "icon": "🔌", "name": "Networking Basics", "sub": "Cisco Networking Academy · 16 Nov 2026" }
       ]
     },
     "footerRight": "HUTECH · Computer Networks",
@@ -456,46 +401,18 @@ const DEFAULT_DATA = {
       ]
     },
     "stats": [
-      {
-        "num": "4",
-        "suffix": "+",
-        "label": "Năm Học"
-      },
-      {
-        "num": "3",
-        "suffix": "+",
-        "label": "Dự Án"
-      },
-      {
-        "num": "5",
-        "suffix": "tháng",
-        "label": "Thực Tập"
-      },
-      {
-        "num": "8",
-        "suffix": "+",
-        "label": "Công Nghệ"
-      }
+      { "num": "4", "suffix": "+", "label": "Năm Học" },
+      { "num": "3", "suffix": "+", "label": "Dự Án" },
+      { "num": "5", "suffix": "tháng", "label": "Thực Tập" },
+      { "num": "8", "suffix": "+", "label": "Công Nghệ" }
     ],
     "skills": {
       "eyebrow": "Tôi Biết Gì",
       "title": "Kỹ Năng",
       "items": [
-        {
-          "icon": "☁",
-          "name": "AWS",
-          "level": 2
-        },
-        {
-          "icon": "🐧",
-          "name": "Quản Trị Server Linux",
-          "level": 2
-        },
-        {
-          "icon": "🔌",
-          "name": "Cấu Hình Thiết Bị Cisco",
-          "level": 2
-        }
+        { "icon": "☁", "name": "AWS", "level": 2 },
+        { "icon": "🐧", "name": "Quản Trị Server Linux", "level": 2 },
+        { "icon": "🔌", "name": "Cấu Hình Thiết Bị Cisco", "level": 2 }
       ]
     },
     "strengths": {
@@ -512,37 +429,19 @@ const DEFAULT_DATA = {
       "title": "Kinh Nghiệm",
       "items": [
         {
-          "date": "2026",
-          "org": "Green TG",
-          "role": "Thực Tập Sinh IT Support",
+          "date": "2026", "org": "Green TG", "role": "Thực Tập Sinh IT Support",
           "desc": "Thực tập sinh IT Support – Công Ty TNHH Green TG – 3 tháng (2026)",
-          "tags": [
-            "IT Support",
-            "Green TG",
-            "3 Tháng"
-          ]
+          "tags": ["IT Support", "Green TG", "3 Tháng"]
         },
         {
-          "date": "2026",
-          "org": "365EJSC",
-          "role": "Thực Tập Sinh Backend Developer",
+          "date": "2026", "org": "365EJSC", "role": "Thực Tập Sinh Backend Developer",
           "desc": "Thực tập sinh Backend Developer – 365EJSC – 2 tháng",
-          "tags": [
-            "Backend",
-            "C#",
-            "2 Tháng"
-          ]
+          "tags": ["Backend", "C#", "2 Tháng"]
         },
         {
-          "date": "01/2022",
-          "org": "HUTECH",
-          "role": "Sinh Viên — Mạng Máy Tính",
+          "date": "01/2022", "org": "HUTECH", "role": "Sinh Viên — Mạng Máy Tính",
           "desc": "Chuyên ngành Mạng Máy Tính tại HUTECH từ tháng 01/2022 đến 04/2026. Tập trung vào quản trị Linux, cấu hình Cisco, điện toán đám mây AWS và lập trình Python thực tế.",
-          "tags": [
-            "HUTECH",
-            "Networking",
-            "2022 – 2026"
-          ]
+          "tags": ["HUTECH", "Networking", "2022 – 2026"]
         }
       ]
     },
@@ -561,13 +460,7 @@ const DEFAULT_DATA = {
             "Xây dựng hệ thống logging và monitoring để giám sát và tối ưu hiệu suất bảo mật",
             "Triển khai giải pháp dưới dạng ứng dụng container hóa trên hạ tầng đám mây AWS EC2"
           ],
-          "stack": [
-            "Python",
-            "Claude 3.5",
-            "AWS EC2",
-            "Docker",
-            "Guardrails AI"
-          ]
+          "stack": ["Python", "Claude 3.5", "AWS EC2", "Docker", "Guardrails AI"]
         },
         {
           "num": "02 · Hệ Điều Hành Linux",
@@ -579,13 +472,7 @@ const DEFAULT_DATA = {
             "High Availability & Load Balancing — phân phối lưu lượng đến Server 1 và Server 2 để đảm bảo tính sẵn sàng cao",
             "Dịch vụ tập trung: tích hợp các dịch vụ hạ tầng như DHCP, DNS và FTP trên một gateway/proxy duy nhất"
           ],
-          "stack": [
-            "Linux",
-            "Nginx",
-            "DHCP",
-            "DNS",
-            "FTP"
-          ]
+          "stack": ["Linux", "Nginx", "DHCP", "DNS", "FTP"]
         },
         {
           "num": "03 · Điện Toán Đám Mây",
@@ -596,11 +483,7 @@ const DEFAULT_DATA = {
             "Bảo mật truy cập: triển khai giám sát và kiểm soát bảo mật",
             "Triển khai giám sát đăng nhập AWS bằng CloudTrail và CloudWatch để phát hiện đăng nhập thất bại và tự động cảnh báo quản trị viên"
           ],
-          "stack": [
-            "AWS CloudTrail",
-            "CloudWatch",
-            "IAM"
-          ]
+          "stack": ["AWS CloudTrail", "CloudWatch", "IAM"]
         }
       ]
     },
@@ -609,23 +492,13 @@ const DEFAULT_DATA = {
       "title": "Liên Hệ",
       "certEye": "Chứng Chỉ",
       "contInfoEye": "Thông Tin Liên Hệ",
-      "labels": {
-        "phone": "Điện Thoại",
-        "email": "Email",
-        "address": "Địa Chỉ"
-      },
+      "labels": { "phone": "Điện Thoại", "email": "Email", "address": "Địa Chỉ" },
       "addressFull": "Đường Hoàng Văn Thụ, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh",
       "certs": [
-        {
-          "icon": "🏆",
-          "name": "Tìm Kiếm Tài Năng IT 2025 — Lần 10",
-          "sub": "01/2026 · Tham gia — Được Khoa Xác Nhận"
-        },
-        {
-          "icon": "🌐",
-          "name": "Tiếng Anh Vstep Bật 3 (B1)",
-          "sub": "Ngoại Ngữ"
-        }
+        { "icon": "🏆", "name": "Tìm Kiếm Tài Năng IT 2025 — Lần 10", "sub": "01/2026 · Tham gia — Được Khoa Xác Nhận" },
+        { "icon": "🌐", "name": "Tiếng Anh Vstep Bật 3 (B1)", "sub": "Ngoại Ngữ" },
+        { "icon": "🛡", "name": "Introduction to Cybersecurity", "sub": "Cisco Networking Academy · HUTECH · 17/11/2026" },
+        { "icon": "🔌", "name": "Networking Basics", "sub": "Cisco Networking Academy · 16/11/2026" }
       ]
     },
     "footerRight": "HUTECH · Mạng Máy Tính",
@@ -765,9 +638,9 @@ async function githubPutFile(cfg, dataObj, sha){
 async function initAdmin(){
   const cfg = loadConfig();
   fillConfigForm(cfg);
-  await reloadData(false);
   bindTopButtons();
   bindTabs();
+  await reloadData(false);
 }
 
 async function reloadData(showOk){
@@ -793,7 +666,10 @@ async function reloadData(showOk){
   renderAllTabs();
 }
 
+let topButtonsBound = false;
 function bindTopButtons(){
+  if(topButtonsBound) return;
+  topButtonsBound = true;
   document.getElementById("reloadBtn").addEventListener("click", () => reloadData(true));
   document.getElementById("saveBtn").addEventListener("click", doSave);
   document.getElementById("exportBtn").addEventListener("click", doExport);
@@ -848,6 +724,101 @@ function bindTabs(){
       document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
     });
   });
+}
+
+/* ============ Gallery (certificate images) — upload to GitHub ============ */
+function fileToB64(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(",")[1]);
+    r.onerror = () => rej(new Error("Không đọc được file ảnh"));
+    r.readAsDataURL(file);
+  });
+}
+
+async function uploadImages(files){
+  const cfg = getConfigFromForm();
+  if(!cfg.token){
+    setStatus("Chưa nhập GitHub Token — không thể upload ảnh.", "err");
+    return;
+  }
+  for(const f of files){
+    const safe = f.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
+    const path = "images/" + Date.now() + "-" + safe;
+    setStatus("Đang upload " + f.name + "...", "info");
+    try{
+      const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+        method: "PUT",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "token " + cfg.token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: "Upload " + path,
+          content: await fileToB64(f),
+          branch: cfg.branch
+        })
+      });
+      const json = await res.json();
+      if(!res.ok) throw new Error(json.message || res.status);
+      siteData.shared.gallery.push(path);
+    } catch(err){
+      setStatus("Lỗi upload: " + err.message, "err");
+      renderAllTabs();
+      return;
+    }
+  }
+  renderAllTabs();
+  setStatus('Đã upload ảnh. Bấm "Lưu & Xuất bản" để cập nhật trang chính.', "ok");
+}
+
+function renderGalleryBox(){
+  const box = document.createElement("fieldset");
+  box.className = "node-obj";
+  const legend = document.createElement("legend");
+  legend.textContent = "Ảnh chứng chỉ (slider tự chạy)";
+  box.appendChild(legend);
+
+  siteData.shared.gallery.forEach((p, i) => {
+    const row = document.createElement("div");
+    row.className = "gal-item";
+    const img = document.createElement("img");
+    img.src = p;
+    img.alt = "";
+    const name = document.createElement("span");
+    name.textContent = p;
+    const del = document.createElement("button");
+    del.className = "remove-btn";
+    del.textContent = "Xoá";
+    del.addEventListener("click", () => {
+      siteData.shared.gallery.splice(i, 1);
+      renderAllTabs();
+    });
+    row.append(img, name, del);
+    box.appendChild(row);
+  });
+
+  const up = document.createElement("label");
+  up.className = "gal-upload";
+  up.textContent = "+ Chọn ảnh để upload";
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "image/*";
+  input.multiple = true;
+  input.addEventListener("change", e => {
+    const files = Array.from(e.target.files);
+    e.target.value = "";
+    if(files.length) uploadImages(files);
+  });
+  up.appendChild(input);
+  box.appendChild(up);
+
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = 'Ảnh tự upload lên thư mục images/ của repo. Sau đó bấm "Lưu & Xuất bản" để trang chính hiện ảnh.';
+  box.appendChild(hint);
+  return box;
 }
 
 /* ============ Generic recursive form renderer ============ */
@@ -995,9 +966,25 @@ function renderNode(value, path, keyLabel){
 }
 
 function renderAllTabs(){
+  siteData.shared = siteData.shared || {};
+  siteData.shared.gallery = Array.isArray(siteData.shared.gallery) ? siteData.shared.gallery : [];
+
   const genPanel = document.getElementById("panel-general");
   genPanel.innerHTML = "";
-  genPanel.appendChild(renderNode(siteData.shared, ["shared"], "Thông tin chung (dùng chung 2 ngôn ngữ)"));
+  genPanel.appendChild(renderGalleryBox());
+
+  // Other shared fields (gallery is managed by the uploader above)
+  const sharedRest = {};
+  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery") sharedRest[k] = siteData.shared[k]; });
+  const fs = document.createElement("fieldset");
+  fs.className = "node-obj";
+  const legend = document.createElement("legend");
+  legend.textContent = "Thông tin chung (dùng chung 2 ngôn ngữ)";
+  fs.appendChild(legend);
+  Object.keys(sharedRest).forEach(k => {
+    fs.appendChild(renderNode(sharedRest[k], ["shared", k], k));
+  });
+  genPanel.appendChild(fs);
 
   const enPanel = document.getElementById("panel-en");
   enPanel.innerHTML = "";
