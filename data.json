@@ -369,9 +369,9 @@
           ]
         },
         {
-          "num": "02 · Hệ Điều Hành Linux",
+          "num": "02 · Đồ án Cơ Sở Công nghệ thông tin",
           "name": "Nginx Reverse Proxy & Web Server Cluster",
-          "cat": "Hệ Điều Hành Linux",
+          "cat": "Đồ án Cơ Sở",
           "statusId": "SYS::LINUX_NET",
           "bullets": [
             "Xây dựng hệ thống Nginx Reverse Proxy và cụm Web server; Nginx đóng vai trò trung gian định tuyến yêu cầu từ client",
@@ -421,9 +421,19 @@
           "sub": "01/2026 · Tham gia — Được Khoa Xác Nhận"
         },
         {
-          "icon": "🌐",
-          "name": "Tiếng Anh Vstep Bật 3 (B1)",
-          "sub": "Ngoại Ngữ"
+          "icon": "📚",
+          "name": "Chứng nhận Tiếng Anh Vstep Bật 3 (B1)",
+          "sub": "Ngoại Ngữ - Đại học Quốc tế Hồng Bàng cấp"
+        },
+        {
+          "icon": "📚",
+          "name": "Chứng nhận Tiếng Anh CEF chuẩn B1",
+          "sub": "Ngoại Ngữ - Đại học Hutech cấp"
+        },
+        {
+          "icon": "📚",
+          "name": "Chứng chỉ Kỹ năng Giao tiếp và Làm việc nhóm",
+          "sub": "Kỹ năng - Đại học Hutech cấp"
         }
       ]
     },
