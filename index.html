@@ -18,20 +18,12 @@
   --text:    #2d3142;
   --muted:   #6b7280;
 
-  /* ===== Unified animation timing system =====
-     One base rhythm drives every ambient effect so nothing feels random:
-     - Sweep beams (scan-sweep) run at ~110px/second, so duration scales with
-       the height of the box they cross. Small badge ~3.5s, portrait ~3.8s,
-       full page section ~7s.
-     - Blink/pulse "status" dots share one 2.4s heartbeat everywhere.
-     - Full-section ambient scan lines share one 7s cycle, staggered evenly
-       top-to-bottom down the page instead of using arbitrary numbers.
-  */
+  /* ===== Unified animation timing system ===== */
   --pulse-duration: 2.4s;
   --sweep-small: 3.5s;
   --sweep-medium: 3.8s;
   --sweep-section: 7s;
-  --stagger-step: 1.75s; /* 7s / 4 sections, keeps the eye moving evenly */
+  --stagger-step: 1.75s;
   --cursor-duration: 1s;
 }
 
@@ -732,7 +724,6 @@ nav {
   pointer-events: none;
 }
 
-/* Section heading color override for dark bg */
 #portfolio .sec-eyebrow { color: var(--teal); }
 #portfolio .sec-title   { color: #ffffff; }
 #portfolio .sec-line    { background: var(--teal); }
@@ -758,7 +749,6 @@ nav {
   box-shadow: 0 0 40px rgba(26,188,156,0.18), 0 0 80px rgba(26,188,156,0.06);
 }
 
-/* Angular border glow overlay */
 .proj-card::after {
   content: '';
   position: absolute;
@@ -774,7 +764,6 @@ nav {
   box-shadow: inset 0 0 20px rgba(26,188,156,0.06);
 }
 
-/* Ghost number watermark */
 .proj-card::before {
   content: attr(data-num);
   position: absolute; top: 8px; right: 16px;
@@ -786,7 +775,6 @@ nav {
 }
 .proj-card:hover::before { color: rgba(26,188,156,0.09); }
 
-/* Binary rain background */
 .proj-binary {
   position: absolute;
   inset: 0;
@@ -807,9 +795,6 @@ nav {
   color: rgba(26,188,156,0.14);
 }
 
-/* Scan beam on hover — a snappier, interaction-triggered sibling of
-   the ambient scan-sweep beam (small-box duration, since hover state
-   should feel immediately responsive rather than ambient). */
 .proj-scan {
   position: absolute;
   left: 0; right: 0; height: 2px;
@@ -824,7 +809,6 @@ nav {
   animation: scan-sweep var(--sweep-small) ease-in-out infinite;
 }
 
-/* Inner content wrapper */
 .proj-inner {
   position: relative;
   z-index: 2;
@@ -834,7 +818,6 @@ nav {
   height: 100%;
 }
 
-/* Status bar at top */
 .proj-status-bar {
   display: flex;
   align-items: center;
@@ -927,6 +910,40 @@ nav {
 .cert-name { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 3px; }
 .cert-sub { font-size: 12px; color: var(--muted); }
 
+/* ===== Certificate image slider (auto-sliding) ===== */
+.slider {
+  position: relative;
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1px solid var(--border);
+  background: #fff;
+  aspect-ratio: 3 / 2;
+}
+.slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+.slider-track img {
+  flex: 0 0 100%;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.slider-dots {
+  position: absolute;
+  bottom: 8px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 6px;
+}
+.slider-dots button {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: none; padding: 0;
+  background: rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+.slider-dots button.on { background: var(--teal); }
+
 .contact-items { display: flex; flex-direction: column; }
 .c-item {
   padding: 18px 0; border-bottom: 1px solid var(--border);
@@ -1010,7 +1027,6 @@ footer {
   .section { padding: 60px 0; }
   .sec-title { font-size: 32px; }
 
-  /* Hamburger nav */
   .nav-toggle { display: flex; }
   .nav-links {
     position: fixed;
@@ -1041,7 +1057,6 @@ footer {
   .nav-links li:last-child a { border-bottom: none; }
   .nav-links a::after { display: none; }
 
-  /* Experience timeline becomes an inline stack on each entry */
   .exp-grid { display: flex; flex-direction: column; }
   .exp-timeline, .exp-content { display: contents; }
   .exp-timeline::after { display: none; }
@@ -1193,7 +1208,7 @@ footer {
   }
 }
 
-/* Float Shadow (::after variant, for elements already using ::before) */
+/* Float Shadow (::after variant) */
 .hvr-float-shadow-after::after {
   pointer-events: none;
   position: absolute;
@@ -1287,15 +1302,9 @@ footer {
 
 /* ================= Extended Sci-Fi HUD Pass ================= */
 
-/* Bracketed eyebrow labels, matching the [ 2026 ] timeline style everywhere */
 .sec-eyebrow::before { content: '[ '; color: rgba(26,188,156,0.45); }
 .sec-eyebrow::after  { content: ' ]'; color: rgba(26,188,156,0.45); }
 
-/* Blueprint grid + scanning beam for sections that were previously plain.
-   All four share the same duration and are staggered evenly by --stagger-step
-   in page order (about → skills → strengths → contact), so the "scan"
-   reads as one continuous sweep moving down the page rather than four
-   unrelated timers. */
 #about, #skills, #strengths, #contact {
   position: relative;
   overflow: hidden;
@@ -1330,7 +1339,6 @@ footer {
   z-index: 1;
 }
 
-/* Terminal cursor on skill names, glowing filled skill dots */
 .skill-name::after {
   content: '_';
   display: inline-block;
@@ -1342,7 +1350,6 @@ footer {
   box-shadow: 0 0 6px rgba(26,188,156,0.65);
 }
 
-/* Left-edge scan glow when hovering a strength row */
 .strength-item {
   box-shadow: inset 0 0 0 rgba(26,188,156,0);
   transition: transform 0.3s, box-shadow 0.3s, padding-left 0.3s;
@@ -1515,6 +1522,7 @@ footer {
       <div>
         <div class="sec-eyebrow" style="margin-bottom:20px" id="certEyebrow">Certifications</div>
         <ul class="cert-list" id="certList"></ul>
+        <div class="slider" id="certSlider"></div>
       </div>
       <div>
         <div class="sec-eyebrow" style="margin-bottom:20px" id="contInfoEyebrow">Contact Info</div>
@@ -1541,7 +1549,8 @@ const DEFAULT_DATA = {
     "qrZaloUrl": "https://raw.githubusercontent.com/LeHuuTri-8386/LeHuuTri_Review_Profile/57554eadbb2f4c47c02d5ee9603fe0f4d573934c/QR_Zalo.jpg",
     "phone": "0327 391 720",
     "dob": "27/02/2004",
-    "email": "trile.1036@gmail.com"
+    "email": "trile.1036@gmail.com",
+    "gallery": ["cert-cybersecurity.jpg", "cert-networking-basics.jpg"]
   },
   "en": {
     "nav": {
@@ -1675,7 +1684,9 @@ const DEFAULT_DATA = {
       "addressFull": "Hoang Van Thu Street, Ward 2, Tan Binh District, Ho Chi Minh City",
       "certs": [
         { "icon": "🏆", "name": "IT Talent Search 2025 — 10th Edition", "sub": "01/2026 · Participated — Certified by the Faculty" },
-        { "icon": "🌐", "name": "VSTEP English Certificate (B1)", "sub": "Foreign Language" }
+        { "icon": "🌐", "name": "VSTEP English Certificate (B1)", "sub": "Foreign Language" },
+        { "icon": "🛡", "name": "Introduction to Cybersecurity", "sub": "Cisco Networking Academy · HUTECH · 17 Nov 2026" },
+        { "icon": "🔌", "name": "Networking Basics", "sub": "Cisco Networking Academy · 16 Nov 2026" }
       ]
     },
     "footerRight": "HUTECH · Computer Networks",
@@ -1813,7 +1824,9 @@ const DEFAULT_DATA = {
       "addressFull": "Đường Hoàng Văn Thụ, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh",
       "certs": [
         { "icon": "🏆", "name": "Tìm Kiếm Tài Năng IT 2025 — Lần 10", "sub": "01/2026 · Tham gia — Được Khoa Xác Nhận" },
-        { "icon": "🌐", "name": "Tiếng Anh Vstep Bật 3 (B1)", "sub": "Ngoại Ngữ" }
+        { "icon": "🌐", "name": "Tiếng Anh Vstep Bật 3 (B1)", "sub": "Ngoại Ngữ" },
+        { "icon": "🛡", "name": "Introduction to Cybersecurity", "sub": "Cisco Networking Academy · HUTECH · 17/11/2026" },
+        { "icon": "🔌", "name": "Networking Basics", "sub": "Cisco Networking Academy · 16/11/2026" }
       ]
     },
     "footerRight": "HUTECH · Mạng Máy Tính",
@@ -1894,6 +1907,33 @@ function randomBinary(len){
     if((i+1) % 8 === 0) out += ' ';
   }
   return out;
+}
+
+/* ---------- Certificate image slider (auto-sliding) ---------- */
+let sliderTimer = null, sliderIdx = 0;
+function renderSlider(list){
+  const box = document.getElementById('certSlider');
+  clearInterval(sliderTimer);
+  list = (list || []).filter(Boolean);
+  if(!list.length){ box.style.display = 'none'; box.innerHTML = ''; return; }
+  box.style.display = '';
+  box.innerHTML =
+    `<div class="slider-track">${list.map(u => `<img src="${esc(u)}" alt="Certificate">`).join('')}</div>` +
+    (list.length > 1 ? `<div class="slider-dots">${list.map((_,i) => `<button data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>` : '');
+  const track = box.querySelector('.slider-track');
+  const dots = box.querySelectorAll('.slider-dots button');
+  const go = i => {
+    sliderIdx = (i + list.length) % list.length;
+    track.style.transform = `translateX(-${sliderIdx * 100}%)`;
+    dots.forEach((d,k) => d.classList.toggle('on', k === sliderIdx));
+  };
+  const restart = () => {
+    clearInterval(sliderTimer);
+    if(list.length > 1) sliderTimer = setInterval(() => go(sliderIdx + 1), 3000);
+  };
+  dots.forEach(d => d.onclick = () => { go(+d.dataset.i); restart(); });
+  go(0);
+  restart();
 }
 
 /* ---------- Main render ---------- */
@@ -2047,6 +2087,9 @@ function render(lang){
       </div>
     </div>
   `;
+
+  // Certificate slider
+  renderSlider(s.gallery);
 
   // Footer / marquee
   document.getElementById('footerRight').textContent = t.footerRight;
