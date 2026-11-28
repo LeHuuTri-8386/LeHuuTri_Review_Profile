@@ -222,7 +222,7 @@ const DEFAULT_DATA = {
     "phone": "0327 391 720",
     "dob": "27/02/2004",
     "email": "trile.1036@gmail.com",
-    "gallery": ["cert-cybersecurity.jpg", "cert-networking-basics.jpg"]
+    "gallery": ["https://raw.githubusercontent.com/LeHuuTri-8386/LeHuuTri_Review_Profile/main/cert-cybersecurity.jpg", "https://raw.githubusercontent.com/LeHuuTri-8386/LeHuuTri_Review_Profile/main/cert-networking-basics.jpg"]
   },
   "en": {
     "nav": {
@@ -736,33 +736,30 @@ function fileToB64(file){
   });
 }
 
-async function uploadImages(files){
+async function uploadToRepo(file){
   const cfg = getConfigFromForm();
-  if(!cfg.token){
-    setStatus("Chưa nhập GitHub Token — không thể upload ảnh.", "err");
-    return;
-  }
+  if(!cfg.token) throw new Error("Chưa nhập GitHub Token — không thể upload ảnh.");
+  const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
+  const path = "images/" + Date.now() + "-" + safe;
+  const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+    method: "PUT",
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "token " + cfg.token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ message: "Upload " + path, content: await fileToB64(file), branch: cfg.branch })
+  });
+  const json = await res.json();
+  if(!res.ok) throw new Error(json.message || res.status);
+  return path;
+}
+
+async function uploadImages(files){
   for(const f of files){
-    const safe = f.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
-    const path = "images/" + Date.now() + "-" + safe;
     setStatus("Đang upload " + f.name + "...", "info");
     try{
-      const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
-        method: "PUT",
-        headers: {
-          "Accept": "application/vnd.github+json",
-          "Authorization": "token " + cfg.token,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: "Upload " + path,
-          content: await fileToB64(f),
-          branch: cfg.branch
-        })
-      });
-      const json = await res.json();
-      if(!res.ok) throw new Error(json.message || res.status);
-      siteData.shared.gallery.push(path);
+      siteData.shared.gallery.push(await uploadToRepo(f));
     } catch(err){
       setStatus("Lỗi upload: " + err.message, "err");
       renderAllTabs();
@@ -771,6 +768,46 @@ async function uploadImages(files){
   }
   renderAllTabs();
   setStatus('Đã upload ảnh. Bấm "Lưu & Xuất bản" để cập nhật trang chính.', "ok");
+}
+
+function renderImageField(key, label){
+  const wrap = document.createElement("div");
+  wrap.className = "field-row";
+  const lb = document.createElement("label");
+  lb.className = "field-label";
+  lb.textContent = label;
+  wrap.appendChild(lb);
+
+  const cur = siteData.shared[key];
+  if(cur){
+    const img = document.createElement("img");
+    img.src = cur;
+    img.style.cssText = "height:90px;display:block;margin-bottom:8px;border:1px solid var(--border);background:#fff";
+    wrap.appendChild(img);
+  }
+
+  const up = document.createElement("label");
+  up.className = "gal-upload";
+  up.textContent = cur ? "Đổi ảnh" : "+ Chọn ảnh";
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "image/*";
+  input.addEventListener("change", async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if(!f) return;
+    setStatus("Đang upload " + f.name + "...", "info");
+    try{
+      siteData.shared[key] = await uploadToRepo(f);
+      renderAllTabs();
+      setStatus('Đã upload. Bấm "Lưu & Xuất bản" để cập nhật trang chính.', "ok");
+    } catch(err){
+      setStatus("Lỗi upload: " + err.message, "err");
+    }
+  });
+  up.appendChild(input);
+  wrap.appendChild(up);
+  return wrap;
 }
 
 function renderGalleryBox(){
@@ -814,9 +851,27 @@ function renderGalleryBox(){
   up.appendChild(input);
   box.appendChild(up);
 
+  const urlRow = document.createElement("div");
+  urlRow.style.cssText = "display:flex;gap:8px;margin-top:12px;";
+  const urlInput = document.createElement("input");
+  urlInput.type = "text";
+  urlInput.placeholder = "Hoặc dán URL ảnh (https://...)";
+  const urlBtn = document.createElement("button");
+  urlBtn.className = "btn";
+  urlBtn.textContent = "Thêm URL";
+  urlBtn.addEventListener("click", () => {
+    const u = urlInput.value.trim();
+    if(!/^https?:\/\//i.test(u)) { setStatus("URL phải bắt đầu bằng http:// hoặc https://", "err"); return; }
+    siteData.shared.gallery.push(u);
+    renderAllTabs();
+    setStatus('Đã thêm URL. Bấm "Lưu & Xuất bản" để cập nhật trang chính.', "ok");
+  });
+  urlRow.append(urlInput, urlBtn);
+  box.appendChild(urlRow);
+
   const hint = document.createElement("div");
   hint.className = "hint";
-  hint.textContent = 'Ảnh tự upload lên thư mục images/ của repo. Sau đó bấm "Lưu & Xuất bản" để trang chính hiện ảnh.';
+  hint.textContent = 'Ảnh tự upload lên thư mục images/ của repo và lưu dưới dạng URL. Sau đó bấm "Lưu & Xuất bản" để trang chính hiện ảnh.';
   box.appendChild(hint);
   return box;
 }
@@ -982,7 +1037,9 @@ function renderAllTabs(){
   legend.textContent = "Thông tin chung (dùng chung 2 ngôn ngữ)";
   fs.appendChild(legend);
   Object.keys(sharedRest).forEach(k => {
-    fs.appendChild(renderNode(sharedRest[k], ["shared", k], k));
+    if(k === "photoUrl") fs.appendChild(renderImageField(k, "Ảnh chân dung"));
+    else if(k === "qrZaloUrl") fs.appendChild(renderImageField(k, "Ảnh QR Zalo"));
+    else fs.appendChild(renderNode(sharedRest[k], ["shared", k], k));
   });
   genPanel.appendChild(fs);
 
