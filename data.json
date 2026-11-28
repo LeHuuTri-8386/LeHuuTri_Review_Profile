@@ -6,8 +6,8 @@
     "dob": "2004",
     "email": "trile.1036@gmail.com",
     "gallery": [
-      "cert-cybersecurity.jpg",
-      "cert-networking-basics.jpg"
+      "images/1795876241291-img-0449.jpeg",
+      "images/1795876243697-img-0445.jpeg"
     ]
   },
   "en": {
@@ -47,18 +47,46 @@
       ]
     },
     "stats": [
-      { "num": "4", "suffix": "+", "label": "Years Study" },
-      { "num": "3", "suffix": "+", "label": "Projects" },
-      { "num": "5", "suffix": "mo", "label": "Internship" },
-      { "num": "8", "suffix": "+", "label": "Technologies" }
+      {
+        "num": "4",
+        "suffix": "+",
+        "label": "Years Study"
+      },
+      {
+        "num": "3",
+        "suffix": "+",
+        "label": "Projects"
+      },
+      {
+        "num": "5",
+        "suffix": "mo",
+        "label": "Internship"
+      },
+      {
+        "num": "8",
+        "suffix": "+",
+        "label": "Technologies"
+      }
     ],
     "skills": {
       "eyebrow": "What I Know",
       "title": "Skills",
       "items": [
-        { "icon": "☁", "name": "Basic Computer Network Administration", "level": 2 },
-        { "icon": "🐧", "name": "Linux System Administration", "level": 2 },
-        { "icon": "🔌", "name": "Network Services (DNS, DHCP, FTP)", "level": 2 }
+        {
+          "icon": "☁",
+          "name": "Basic Computer Network Administration",
+          "level": 2
+        },
+        {
+          "icon": "🐧",
+          "name": "Linux System Administration",
+          "level": 2
+        },
+        {
+          "icon": "🔌",
+          "name": "Network Services (DNS, DHCP, FTP)",
+          "level": 2
+        }
       ]
     },
     "strengths": {
@@ -79,21 +107,33 @@
           "org": "Green TG",
           "role": "IT Support Intern",
           "desc": "IT Support Intern – Công Ty TNHH Green TG – 3 months (2026)",
-          "tags": ["IT Support", "Green TG", "3 Months"]
+          "tags": [
+            "IT Support",
+            "Green TG",
+            "3 Months"
+          ]
         },
         {
           "date": "2026",
           "org": "365EJSC",
           "role": "Backend Developer Intern",
           "desc": "Backend Developer Intern – 365EJSC – 2 months",
-          "tags": ["Backend", "C#", "2 Months"]
+          "tags": [
+            "Backend",
+            "C#",
+            "2 Months"
+          ]
         },
         {
           "date": "09/2022 - 09/2026",
           "org": "HUTECH",
           "role": "Student — Computer Networks",
           "desc": "Computer Networks major at HUTECH from January 2022 to April 2026. Focused on Linux administration, Cisco configuration, AWS cloud computing, and practical Python programming.",
-          "tags": ["HUTECH", "Networking", "2022 – 2026"]
+          "tags": [
+            "HUTECH",
+            "Networking",
+            "2022 – 2026"
+          ]
         }
       ]
     },
@@ -112,7 +152,13 @@
             "Built logging and monitoring systems to oversee and optimize security performance",
             "Deployed the solution as a containerized application on AWS EC2 cloud infrastructure"
           ],
-          "stack": ["Python", "Claude 3.5", "AWS EC2", "Docker", "Guardrails AI"]
+          "stack": [
+            "Python",
+            "Claude 3.5",
+            "AWS EC2",
+            "Docker",
+            "Guardrails AI"
+          ]
         },
         {
           "num": "02 · Information Technology Fundamentals Project",
@@ -124,7 +170,13 @@
             "High Availability & Load Balancing — distributes traffic to Server 1 and Server 2 to ensure high availability",
             "Centralized Services: integrates infrastructure services such as DHCP, DNS, and FTP on a single gateway/proxy"
           ],
-          "stack": ["Linux", "Nginx", "DHCP", "DNS", "FTP"]
+          "stack": [
+            "Linux",
+            "Nginx",
+            "DHCP",
+            "DNS",
+            "FTP"
+          ]
         },
         {
           "num": "03 · Cloud Computing",
@@ -135,7 +187,11 @@
             "Securing Access: implemented monitoring and security controls",
             "Deployed AWS login monitoring using Cloud Trail and CloudWatch to detect failed logins and automatically alert administrators to prevent unauthorized access"
           ],
-          "stack": ["AWS CloudTrail", "CloudWatch", "IAM"]
+          "stack": [
+            "AWS CloudTrail",
+            "CloudWatch",
+            "IAM"
+          ]
         }
       ]
     },
@@ -223,18 +279,46 @@
       ]
     },
     "stats": [
-      { "num": "4", "suffix": "+", "label": "Năm Học" },
-      { "num": "3", "suffix": "+", "label": "Dự Án" },
-      { "num": "5", "suffix": "tháng", "label": "Thực Tập" },
-      { "num": "8", "suffix": "+", "label": "Công Nghệ" }
+      {
+        "num": "4",
+        "suffix": "+",
+        "label": "Năm Học"
+      },
+      {
+        "num": "3",
+        "suffix": "+",
+        "label": "Dự Án"
+      },
+      {
+        "num": "5",
+        "suffix": "tháng",
+        "label": "Thực Tập"
+      },
+      {
+        "num": "8",
+        "suffix": "+",
+        "label": "Công Nghệ"
+      }
     ],
     "skills": {
       "eyebrow": "Tôi Biết Gì",
       "title": "Kỹ Năng",
       "items": [
-        { "icon": "☁", "name": "Quản trị mạng máy tính cơ bản", "level": 2 },
-        { "icon": "🐧", "name": "Hệ điều hành Linux", "level": 2 },
-        { "icon": "🔌", "name": "Dịch vụ mạng (DNS, DHCP, FTP)", "level": 2 }
+        {
+          "icon": "☁",
+          "name": "Quản trị mạng máy tính cơ bản",
+          "level": 2
+        },
+        {
+          "icon": "🐧",
+          "name": "Hệ điều hành Linux",
+          "level": 2
+        },
+        {
+          "icon": "🔌",
+          "name": "Dịch vụ mạng (DNS, DHCP, FTP)",
+          "level": 2
+        }
       ]
     },
     "strengths": {
@@ -255,21 +339,33 @@
           "org": "Green TG",
           "role": "Thực Tập Sinh IT Support",
           "desc": "Thực tập sinh IT Support – Công Ty TNHH Green TG – 3 tháng (2026)",
-          "tags": ["IT Support", "Green TG", "3 Tháng"]
+          "tags": [
+            "IT Support",
+            "Green TG",
+            "3 Tháng"
+          ]
         },
         {
           "date": "2026",
           "org": "365 EJSC",
           "role": "Thực Tập Sinh Backend Developer",
           "desc": "Thực tập sinh Backend Developer – 365EJSC – 2 tháng",
-          "tags": ["Backend", "C#", "2 Tháng"]
+          "tags": [
+            "Backend",
+            "C#",
+            "2 Tháng"
+          ]
         },
         {
           "date": "09/2022 - 09/2026",
           "org": "HUTECH",
           "role": "Sinh Viên — Mạng Máy Tính",
           "desc": "Chuyên ngành Mạng Máy Tính tại HUTECH từ tháng 01/2022 đến 04/2026. Tập trung vào quản trị Linux, cấu hình Cisco, điện toán đám mây AWS và lập trình Python.",
-          "tags": ["HUTECH", "Networking", "2022 – 2026"]
+          "tags": [
+            "HUTECH",
+            "Networking",
+            "2022 – 2026"
+          ]
         }
       ]
     },
@@ -288,7 +384,13 @@
             "Xây dựng hệ thống logging và monitoring để giám sát và tối ưu hiệu suất bảo mật",
             "Triển khai giải pháp dưới dạng ứng dụng container hóa trên hạ tầng đám mây AWS EC2"
           ],
-          "stack": ["Python", "Claude 3.5", "AWS EC2", "Docker", "Guardrails AI"]
+          "stack": [
+            "Python",
+            "Claude 3.5",
+            "AWS EC2",
+            "Docker",
+            "Guardrails AI"
+          ]
         },
         {
           "num": "02 · Đồ án Cơ Sở Công nghệ thông tin",
@@ -300,7 +402,13 @@
             "High Availability & Load Balancing — phân phối lưu lượng đến Server 1 và Server 2 để đảm bảo tính sẵn sàng cao",
             "Dịch vụ tập trung: tích hợp các dịch vụ hạ tầng như DHCP, DNS và FTP trên một gateway/proxy duy nhất"
           ],
-          "stack": ["Linux", "Nginx", "DHCP", "DNS", "FTP"]
+          "stack": [
+            "Linux",
+            "Nginx",
+            "DHCP",
+            "DNS",
+            "FTP"
+          ]
         },
         {
           "num": "03 · Điện Toán Đám Mây",
@@ -311,7 +419,11 @@
             "Bảo mật truy cập: triển khai giám sát và kiểm soát bảo mật",
             "Triển khai giám sát đăng nhập AWS bằng CloudTrail và CloudWatch để phát hiện đăng nhập thất bại và tự động cảnh báo quản trị viên"
           ],
-          "stack": ["AWS CloudTrail", "CloudWatch", "IAM"]
+          "stack": [
+            "AWS CloudTrail",
+            "CloudWatch",
+            "IAM"
+          ]
         }
       ]
     },
