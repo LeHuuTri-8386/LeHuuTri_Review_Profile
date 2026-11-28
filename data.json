@@ -158,7 +158,7 @@
         },
         {
           "num": "02 · Information Technology Fundamentals Project",
-          "name": "Nginx Reverse Proxy & Web Server Cluster",
+          "name": "Network Infrastructure Design and Load Balancing Implementation for an Enterprise Web System Using NGINX",
           "cat": "Information Technology Fundamentals Project",
           "statusId": "SYS::LINUX_NET",
           "bullets": [
