@@ -157,9 +157,9 @@
           ]
         },
         {
-          "num": "02 · Linux Operating System",
+          "num": "02 · Information Technology Fundamentals Project",
           "name": "Nginx Reverse Proxy & Web Server Cluster",
-          "cat": "Linux Operating System",
+          "cat": "Information Technology Fundamentals Project",
           "statusId": "SYS::LINUX_NET",
           "bullets": [
             "Built an Nginx Reverse Proxy system and a Web server cluster; Reverse Proxy Nginx server acts as an intermediary to route requests from clients",
@@ -204,14 +204,24 @@
       "addressFull": "Hoang Van Thu Street, Ward 2, Tan Binh District, Ho Chi Minh City",
       "certs": [
         {
-          "icon": "🏆",
+          "icon": "📚",
           "name": "IT Talent Search 2025 — 10th Edition",
           "sub": "01/2026 · Participated — Certified by the Faculty"
         },
         {
-          "icon": "🌐",
+          "icon": "📚",
           "name": "VSTEP English Certificate (B1)",
-          "sub": "Foreign Language"
+          "sub": "Foreign Language - Issued by Hong Bang International University"
+        },
+        {
+          "icon": "📚",
+          "name": "B1 English Language Certificate (CEFR)",
+          "sub": "Foreign Language - Issued by HUTECH University"
+        },
+        {
+          "icon": "📚",
+          "name": "Communication and Teamwork Skills",
+          "sub": "Skills - Issued by HUTECH University"
         }
       ]
     },
