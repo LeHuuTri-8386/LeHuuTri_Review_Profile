@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap');
+
+/* ===== Tokens: dark "mission console" theme (overrides the light panels) ===== */
+:root {
+  --bg: #080c10; --bg2: #0d141a; --bg3: #131d25;
+  --line: rgba(26,188,156,.2);
+  --ink: #d5e6e2; --ink-hi: #f1fbf9; --ink-lo: #8ba39e;
+  --cyan: #4de1ff;
+  --f-d: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+  --f-b: 'Be Vietnam Pro', system-ui, sans-serif;
+  --white: var(--bg); --panel: var(--bg2); --panel2: var(--bg3);
+  --border: var(--line); --text: var(--ink); --muted: var(--ink-lo);
+}
+html body { background: var(--bg); color: var(--ink); font-family: var(--f-b); }
+
+/* Typography: Chakra Petch for HUD/display text, Be Vietnam Pro for reading text */
+html body .nav-logo, html body .hi-badge, html body .hero-role, html body .profile-tag,
+html body .info-val, html body .info-label, html body .sec-eyebrow, html body .sec-title,
+html body .stat-num, html body .stat-label, html body .skill-pct, html body .t-date,
+html body .exp-role, html body .exp-tag, html body .proj-num, html body .proj-name,
+html body .proj-cat, html body .proj-status-id, html body .stack-tag, html body .lang-btn,
+html body .footer-copy, html body .marquee-wrap marquee, html body .open-badge,
+html body .c-label, html body .nav-links a { font-family: var(--f-d); }
+html body .sec-title { font-size: clamp(30px, 4vw, 48px); letter-spacing: .03em; line-height: 1.05; }
+html body .exp-role { font-size: clamp(19px, 2.2vw, 24px); }
+
+/* Dark surfaces */
+nav { background: rgba(8,12,16,.88); box-shadow: 0 1px 0 var(--line); }
+.nav-logo, .nav-toggle span ~ * { color: var(--ink-hi); }
+.nav-toggle span { background: var(--ink-hi); }
+.nav-links a { color: var(--ink-lo); }
+.nav-links a:hover, .nav-links a.active { color: var(--teal); }
+.lang-btn { color: var(--ink); }
+.lang-name, .sec-title, .exp-role, .skill-name, .stat-num, .cert-name { color: var(--ink-hi); }
+.about-text, .strength-item, .exp-desc, .c-val { color: var(--ink); }
+.hero-right { background: radial-gradient(circle at 50% 45%, #12202a 0%, var(--bg2) 70%); }
+.open-badge, .slider { background: var(--bg2); }
+.portrait-bg { background: var(--bg3); border-color: var(--line); }
+.stat-box, .skill-card { background-color: var(--bg2); }
+.timeline-dot { border-color: var(--bg); }
+footer { background: #05080b; }
+.marquee-wrap { background: #05080b; border-top: 1px solid var(--line); }
+.marquee-wrap marquee { color: var(--teal); border: 1px solid var(--line); background: transparent; font-size: 13px; }
+
+/* Cursor spotlight on cards (position set by hud-upgrade.js) */
+.skill-card, .stat-box, .proj-card, .cert-item, .c-item {
+  background-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(26,188,156,.15), transparent 70%);
+}
+
+/* Hero: the one big moment — name with an occasional glitch */
+.hero-name {
+  position: relative;
+  font: 700 clamp(34px, 5.2vw, 64px)/1 var(--f-d);
+  letter-spacing: .02em; text-transform: uppercase;
+  color: var(--ink-hi); margin: 4px 0 14px;
+  text-shadow: 0 0 28px rgba(26,188,156,.4);
+}
+.hero-name::before, .hero-name::after {
+  content: attr(data-text);
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+}
+.hero-name.glitch::before { opacity: .85; color: var(--teal); transform: translate(-3px, 0); clip-path: inset(8% 0 58% 0); }
+.hero-name.glitch::after  { opacity: .85; color: var(--cyan); transform: translate(3px, 0);  clip-path: inset(58% 0 6% 0); }
+
+/* Scroll progress + live status chip */
+#hud-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 110;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  box-shadow: 0 0 10px rgba(26,188,156,.8);
+  transform: scaleX(0); transform-origin: left;
+}
+#hud-status {
+  position: fixed; left: 20px; bottom: 16px; z-index: 90;
+  padding: 6px 12px; font: 500 11px/1 var(--f-d); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-lo); background: rgba(8,12,16,.85); border: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+#hud-status b { color: var(--teal); font-weight: 600; }
+
+/* Boot sequence (first visit per tab) */
+#boot {
+  position: fixed; inset: 0; z-index: 1000; background: #05080b;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 max(24px, 10vw); transition: opacity .45s;
+}
+#boot.out { opacity: 0; pointer-events: none; }
+#boot pre {
+  font: 500 clamp(12px, 1.6vw, 16px)/1.9 var(--f-d); color: var(--teal);
+  white-space: pre-wrap; text-shadow: 0 0 10px rgba(26,188,156,.5);
+}
+#boot pre::after { content: '█'; margin-left: 4px; animation: cursor-blink 1s step-end infinite; }
+#boot small { position: absolute; bottom: 24px; left: max(24px, 10vw); color: var(--ink-lo); font: 12px var(--f-d); }
+
+/* Accessibility */
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+@media (max-width: 900px) { #hud-status { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #boot, #hud-progress { transition: none; }
+  .hero-name.glitch::before, .hero-name.glitch::after { opacity: 0; }
+}
