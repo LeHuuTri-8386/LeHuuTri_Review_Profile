@@ -630,8 +630,8 @@
         },
         {
           "num": "03 · 云计算",
-          "name": "Cloud Access Security & Monitoring",
-          "cat": "云计算",
+          "name": "云访问安全与监控",
+          "cat": "云计算项目",
           "statusId": "SYS::CLOUD_SEC",
           "bullets": [
             "访问安全：实施监控与安全控制措施",
