@@ -634,13 +634,13 @@
           "cat": "云计算",
           "statusId": "云计算项目",
           "bullets": [
-            "访问安全：实施监控与安全控制措施",
-            "使用 CloudTrail 和 CloudWatch 部署 AWS 登录监控，检测登录失败并自动向管理员告警，防止未授权访问"
+            "访问安全：实施安全监控与访问控制机制。",
+            "使用 AWS CloudTrail 和 CloudWatch 监控 AWS 登录活动，以检测登录失败事件并自动向管理员发送警报。"
           ],
           "stack": [
-            "AWS CloudTrail",
+            "AWS CloudTrail Amazon",
             "CloudWatch",
-            "IAM"
+            "AWS IAM"
           ]
         }
       ]
