@@ -11,7 +11,10 @@
       "images/1795878175183-61.jpeg",
       "images/1795878311253-62.jpeg",
       "images/1796416866262-img-0665.jpeg"
-    ]
+    ],
+    "iconPhone": "",
+    "iconEmail": "",
+    "iconAddress": ""
   },
   "en": {
     "nav": {
@@ -76,7 +79,7 @@
       "title": "Skills",
       "items": [
         {
-          "icon": "☁",
+          "icon": "images/1797174471336-img-0751.png",
           "name": "Basic Computer Network Administration",
           "level": 2
         },
