@@ -301,17 +301,17 @@
       "title": "Kỹ Năng",
       "items": [
         {
-          "icon": "☁",
+          "icon": "images/1797176150584-img-0751.png",
           "name": "Quản trị mạng máy tính cơ bản",
           "level": 2
         },
         {
-          "icon": "🐧",
+          "icon": "images/1797176161121-img-0753.png",
           "name": "Hệ điều hành Linux",
           "level": 2
         },
         {
-          "icon": "🔌",
+          "icon": "images/1797176169584-img-0754.png",
           "name": "Dịch vụ mạng (DNS, DHCP, FTP)",
           "level": 2
         }
@@ -436,22 +436,22 @@
       "addressFull": "Đường Hoàng Văn Thụ, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh",
       "certs": [
         {
-          "icon": "📚",
+          "icon": "images/1797176185877-b0571662-b800-49c1-ae9f-1c22ff0a669f.png",
           "name": "Tìm Kiếm Tài Năng IT 2025 — Lần 10",
           "sub": "01/2026 · Tham gia — Được Khoa Xác Nhận"
         },
         {
-          "icon": "📚",
+          "icon": "images/1797176195439-4301bc6e-2bc0-4565-a817-21600ae9fb68.png",
           "name": "Chứng nhận Tiếng Anh Vstep Bật 3 (B1)",
           "sub": "Ngoại Ngữ - Đại học Quốc tế Hồng Bàng cấp"
         },
         {
-          "icon": "📚",
+          "icon": "images/1797176202972-4301bc6e-2bc0-4565-a817-21600ae9fb68.png",
           "name": "Chứng nhận Tiếng Anh CEF chuẩn B1",
           "sub": "Ngoại Ngữ - Đại học Hutech cấp"
         },
         {
-          "icon": "📚",
+          "icon": "images/1797176212353-77735613-678c-4390-a48d-9d65253ca67e.png",
           "name": "Chứng chỉ Kỹ năng Giao tiếp và Làm việc nhóm",
           "sub": "Kỹ năng - Đại học Hutech cấp"
         }
