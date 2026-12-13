@@ -632,7 +632,7 @@
           "num": "03 · 云计算",
           "name": "云访问安全与监控",
           "cat": "云计算",
-          "statusId": "云计算项目",
+          "statusId": "sys::CLOUD_SEC",
           "bullets": [
             "访问安全：实施安全监控与访问控制机制。",
             "使用 AWS CloudTrail 和 CloudWatch 监控 AWS 登录活动，以检测登录失败事件并自动向管理员发送警报。"
