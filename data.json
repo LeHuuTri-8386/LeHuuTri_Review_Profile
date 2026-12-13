@@ -646,8 +646,8 @@
       ]
     },
     "contact": {
-      "eyebrow": "联系我",
-      "title": "联系方式",
+      "eyebrow": "联系",
+      "title": "联系信息",
       "certEye": "证书",
       "contInfoEye": "联系信息",
       "labels": {
