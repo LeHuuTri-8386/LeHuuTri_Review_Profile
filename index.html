@@ -1390,6 +1390,14 @@ footer {
   .proj-grid { gap: 28px; }
 }
 
+/* ===== Image icons (uploaded from admin) ===== */
+.skill-icon, .cert-icon, .c-icon { overflow: hidden; }
+.skill-icon { padding: 6px; }
+.cert-icon, .c-icon { padding: 5px; }
+.skill-icon img, .cert-icon img, .c-icon img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+
 /* ===== Certificates slider section (above About) ===== */
 #certificates .slider { margin: 0 auto; max-width: 760px; }
 </style>
@@ -1930,6 +1938,14 @@ window.addEventListener('resize', function(){
 }, { passive: true });
 
 /* ---------- Helpers ---------- */
+/* Icon can be an uploaded image (path/URL) or a legacy emoji */
+function iconHtml(v, fallback){
+  v = String(v || fallback || '').trim();
+  if(/^(https?:\/\/|images\/|\/|data:image)/i.test(v) || /\.(png|jpe?g|gif|webp|svg)$/i.test(v)){
+    return `<img src="${esc(v)}" alt="">`;
+  }
+  return esc(v);
+}
 function esc(str){
   const d = document.createElement('div');
   d.textContent = str;
@@ -2026,7 +2042,7 @@ function render(lang){
     const dots = Array.from({length:5}, (_,i) => `<div class="skill-dot${i < sk.level ? ' filled' : ''}"></div>`).join('');
     return `
     <div class="skill-card hvr-float-shadow">
-      <div class="skill-icon">${esc(sk.icon)}</div>
+      <div class="skill-icon">${iconHtml(sk.icon)}</div>
       <div class="skill-name">${esc(sk.name)}</div>
       <div class="skill-dots">${dots}</div>
       <div class="skill-pct">${sk.level} / 5</div>
@@ -2092,7 +2108,7 @@ function render(lang){
   document.getElementById('contInfoEyebrow').textContent = t.contact.contInfoEye;
   document.getElementById('certList').innerHTML = t.contact.certs.map(c => `
     <li class="cert-item hvr-float-shadow">
-      <div class="cert-icon">${esc(c.icon)}</div>
+      <div class="cert-icon">${iconHtml(c.icon)}</div>
       <div>
         <div class="cert-name">${esc(c.name)}</div>
         <div class="cert-sub">${esc(c.sub)}</div>
@@ -2101,7 +2117,7 @@ function render(lang){
   `).join('');
   document.getElementById('contactItems').innerHTML = `
     <div class="c-item hvr-float-shadow">
-      <div class="c-icon">📞</div>
+      <div class="c-icon">${iconHtml(s.iconPhone, '📞')}</div>
       <div>
         <div class="c-label">${esc(t.contact.labels.phone)}</div>
         <div class="c-val">${esc(s.phone)}</div>
@@ -2112,14 +2128,14 @@ function render(lang){
       </div>
     </div>
     <div class="c-item hvr-float-shadow">
-      <div class="c-icon">✉</div>
+      <div class="c-icon">${iconHtml(s.iconEmail, '✉')}</div>
       <div>
         <div class="c-label">${esc(t.contact.labels.email)}</div>
         <div class="c-val"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></div>
       </div>
     </div>
     <div class="c-item hvr-float-shadow">
-      <div class="c-icon">📍</div>
+      <div class="c-icon">${iconHtml(s.iconAddress, '📍')}</div>
       <div>
         <div class="c-label">${esc(t.contact.labels.address)}</div>
         <div class="c-val">${esc(t.contact.addressFull)}</div>
