@@ -523,13 +523,13 @@
       "title": "技能",
       "items": [
         {
-          "icon": "☁",
+          "icon": "images/1797179259724-img-0751.png",
           "name": "基础计算机网络管理",
           "level": 2
         },
         {
-          "icon": "🐧",
-          "name": "Linux 服务器管理",
+          "icon": "images/1797179270504-img-0753.png",
+          "name": "Linux 操作系统",
           "level": 2
         },
         {
