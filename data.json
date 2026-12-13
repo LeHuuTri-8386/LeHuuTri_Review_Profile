@@ -533,8 +533,8 @@
           "level": 2
         },
         {
-          "icon": "🔌",
-          "name": "Cisco 设备配置",
+          "icon": "images/1797179360513-img-0754.png",
+          "name": "网络服务（DNS、DHCP、FTP）",
           "level": 2
         }
       ]
