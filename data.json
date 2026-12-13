@@ -578,7 +578,7 @@
           "date": "01/2022",
           "org": "胡志明市科技大学（HUTECH）",
           "role": "计算机网络专业学生",
-          "desc": "2022年1月至2026年4月就读于胡志明市科技大学（HUTECH）计算机网络专业，主要学习 Linux 系统管理、Cisco 网络设备配置及 AWS 云计算。",
+          "desc": "2022年1月至2026年4月就读于胡志明市科技大学（HUTECH）计算机网络专业，主要专注于 Linux 系统管理、Cisco 网络设备配置、AWS 云计算及 Python 编程。",
           "tags": [
             "胡志明市科技大学（HUTECH）",
             "计算机网络",
@@ -592,15 +592,15 @@
       "title": "课程项目",
       "items": [
         {
-          "num": "01 · 信息技术专业项目",
-          "name": "Secure Conversation AI with Guardrails",
+          "num": "01 · 信息技术专业毕业设计",
+          "name": "安全对话式 AI 系统（带防护机制）",
           "cat": "信息技术专业项目",
           "statusId": "SYS::AI_SECURE",
           "bullets": [
-            "使用 Python 和 Claude Sonnet 3.5 开发安全对话 AI 聊天机器人系统",
-            "实现 Guardrails 防护机制（Guardrails AI、Claude Sonnet 3.5），检测并防范提示注入、有害内容和敏感数据（PII）泄露",
-            "搭建日志与监控系统，用于监督并优化安全性能",
-            "将方案以容器化应用的形式部署在 AWS EC2 云基础设施上"
+            " 使用 Python 和 Claude Sonnet 3.5 开发安全的 AI 聊天机器人系统。",
+            " 实施 Guardrails 防护机制，用于检测和阻止提示词注入攻击、恶意内容及敏感个人信息（PII）泄露。",
+            " 构建日志记录与监控系统，以监测并优化安全性能。",
+            "将解决方案容器化，并部署于 AWS EC2 云基础设施。"
           ],
           "stack": [
             "Python",
