@@ -30,7 +30,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Times New Roman', Times, 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
   background: var(--white);
   color: var(--text);
   min-height: 100vh;
@@ -1460,6 +1460,14 @@ footer {
           </div>
           <span class="lang-check" id="check-vi" style="display:none">✓</span>
         </div>
+        <div class="lang-option" onclick="setLang('zh')">
+          <span class="lang-flag">🇨🇳</span>
+          <div>
+            <div class="lang-name">中文</div>
+            <div class="lang-sub">简体中文</div>
+          </div>
+          <span class="lang-check" id="check-zh" style="display:none">✓</span>
+        </div>
       </div>
     </div>
     <button class="nav-toggle" id="navToggle" onclick="toggleNavMenu()" aria-label="Toggle menu">
@@ -1891,6 +1899,146 @@ const DEFAULT_DATA = {
     },
     "footerRight": "HUTECH · Mạng Máy Tính",
     "marquee": "Lê Hữu Trí - Xem Hồ Sơ"
+  },
+  "zh": {
+    "nav": {
+      "home": "首页",
+      "about": "关于我",
+      "skills": "技能",
+      "strengths": "优势",
+      "experience": "经历",
+      "projects": "项目",
+      "contact": "联系"
+    },
+    "hero": {
+      "role": "网络与云基础设施工程师",
+      "openBadge": "求职中",
+      "labels": {
+        "name": "姓名",
+        "dob": "出生日期",
+        "phone": "电话",
+        "address": "地址",
+        "email": "邮箱",
+        "education": "学校",
+        "major": "专业"
+      },
+      "name": "黎友智 (Lê Hữu Trí)",
+      "address": "胡志明市新平郡第2坊黄文树街",
+      "education": "胡志明市科技大学 (HUTECH)",
+      "major": "计算机网络"
+    },
+    "about": {
+      "eyebrow": "关于我",
+      "title": "个人简介",
+      "paragraphs": [
+        "胡志明市科技大学（HUTECH）计算机网络专业的信息技术学生，职业方向为系统管理与云基础设施。",
+        "具备 Linux 操作系统及 Cisco 网络设备配置方面的知识与实践经验。",
+        "希望获得一份职员岗位，运用所学知识，提升实践技能，并为公司的发展贡献力量。"
+      ]
+    },
+    "stats": [
+      { "num": "4", "suffix": "+", "label": "学习年限" },
+      { "num": "3", "suffix": "+", "label": "项目" },
+      { "num": "5", "suffix": "个月", "label": "实习" },
+      { "num": "8", "suffix": "+", "label": "技术" }
+    ],
+    "skills": {
+      "eyebrow": "我掌握的技能",
+      "title": "技能",
+      "items": [
+        { "icon": "☁", "name": "AWS", "level": 2 },
+        { "icon": "🐧", "name": "Linux 服务器管理", "level": 2 },
+        { "icon": "🔌", "name": "Cisco 设备配置", "level": 2 }
+      ]
+    },
+    "strengths": {
+      "eyebrow": "我的优势",
+      "title": "优势",
+      "items": [
+        "掌握 DNS、DHCP、FTP 等网络系统与服务的基础知识",
+        "具备在 Linux 环境下工作的基础经验",
+        "善于自学、查阅技术文档并主动解决问题"
+      ]
+    },
+    "experience": {
+      "eyebrow": "我的历程",
+      "title": "工作经历",
+      "items": [
+        {
+          "date": "2026", "org": "Green TG", "role": "IT 支持实习生",
+          "desc": "IT 支持实习生 – Green TG 有限责任公司 – 3 个月（2026 年）",
+          "tags": ["IT 支持", "Green TG", "3 个月"]
+        },
+        {
+          "date": "2026", "org": "365EJSC", "role": "后端开发实习生",
+          "desc": "后端开发实习生 – 365EJSC – 2 个月",
+          "tags": ["后端", "C#", "2 个月"]
+        },
+        {
+          "date": "01/2022", "org": "HUTECH", "role": "学生 — 计算机网络",
+          "desc": "就读于 HUTECH 计算机网络专业，2022 年 1 月至 2026 年 4 月。专注于 Linux 管理、Cisco 配置、AWS 云计算以及实用 Python 编程。",
+          "tags": ["HUTECH", "网络", "2022 – 2026"]
+        }
+      ]
+    },
+    "projects": {
+      "eyebrow": "我的作品",
+      "title": "课程项目",
+      "items": [
+        {
+          "num": "01 · 信息技术专业项目",
+          "name": "Secure Conversation AI with Guardrails",
+          "cat": "信息技术专业项目",
+          "statusId": "SYS::AI_SECURE",
+          "bullets": [
+            "使用 Python 和 Claude Sonnet 3.5 开发安全对话 AI 聊天机器人系统",
+            "实现 Guardrails 防护机制（Guardrails AI、Claude Sonnet 3.5），检测并防范提示注入、有害内容和敏感数据（PII）泄露",
+            "搭建日志与监控系统，用于监督并优化安全性能",
+            "将方案以容器化应用的形式部署在 AWS EC2 云基础设施上"
+          ],
+          "stack": ["Python", "Claude 3.5", "AWS EC2", "Docker", "Guardrails AI"]
+        },
+        {
+          "num": "02 · Linux 操作系统",
+          "name": "Nginx Reverse Proxy & Web Server Cluster",
+          "cat": "Linux 操作系统",
+          "statusId": "SYS::LINUX_NET",
+          "bullets": [
+            "搭建 Nginx 反向代理系统和 Web 服务器集群；Nginx 反向代理服务器作为中间层，负责转发客户端请求",
+            "高可用与负载均衡 —— 将流量分发至服务器 1 和服务器 2，保证高可用性",
+            "集中式服务：在单一网关/代理上集成 DHCP、DNS 和 FTP 等基础设施服务"
+          ],
+          "stack": ["Linux", "Nginx", "DHCP", "DNS", "FTP"]
+        },
+        {
+          "num": "03 · 云计算",
+          "name": "Cloud Access Security & Monitoring",
+          "cat": "云计算",
+          "statusId": "SYS::CLOUD_SEC",
+          "bullets": [
+            "访问安全：实施监控与安全控制措施",
+            "使用 CloudTrail 和 CloudWatch 部署 AWS 登录监控，检测登录失败并自动向管理员告警，防止未授权访问"
+          ],
+          "stack": ["AWS CloudTrail", "CloudWatch", "IAM"]
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "联系我",
+      "title": "联系方式",
+      "certEye": "证书",
+      "contInfoEye": "联系信息",
+      "labels": { "phone": "电话", "email": "邮箱", "address": "地址" },
+      "addressFull": "越南胡志明市新平郡第2坊黄文树街",
+      "certs": [
+        { "icon": "🏆", "name": "2025 年 IT 人才选拔赛 — 第 10 届", "sub": "2026 年 1 月 · 参赛 — 学院认证" },
+        { "icon": "🌐", "name": "VSTEP 英语证书（B1）", "sub": "外语" },
+        { "icon": "🛡", "name": "网络安全入门 (Introduction to Cybersecurity)", "sub": "思科网络学院 · HUTECH · 2026 年 11 月 17 日" },
+        { "icon": "🔌", "name": "网络基础 (Networking Basics)", "sub": "思科网络学院 · 2026 年 11 月 16 日" }
+      ]
+    },
+    "footerRight": "HUTECH · 计算机网络",
+    "marquee": "Lê Hữu Trí - 个人简历"
   }
 };
 
@@ -1906,6 +2054,7 @@ async function loadSiteData(){
   } catch(err){
     siteData = DEFAULT_DATA;
   }
+  if(!siteData.zh) siteData.zh = DEFAULT_DATA.zh;
   applyShared();
   render(currentLang);
 }
@@ -1925,12 +2074,19 @@ document.addEventListener('click', function(e){
   }
 });
 
+const LANGS = {
+  en: { flag: '🇺🇸', label: 'EN',   html: 'en' },
+  vi: { flag: '🇻🇳', label: 'VI',   html: 'vi' },
+  zh: { flag: '🇨🇳', label: '中文', html: 'zh-CN' }
+};
 function setLang(lang){
   currentLang = lang;
-  document.getElementById('langFlag').textContent = lang === 'en' ? '🇺🇸' : '🇻🇳';
-  document.getElementById('langLabel').textContent = lang === 'en' ? 'EN' : 'VI';
-  document.getElementById('check-en').style.display = lang === 'en' ? '' : 'none';
-  document.getElementById('check-vi').style.display = lang === 'vi' ? '' : 'none';
+  document.getElementById('langFlag').textContent = LANGS[lang].flag;
+  document.getElementById('langLabel').textContent = LANGS[lang].label;
+  document.documentElement.lang = LANGS[lang].html;
+  Object.keys(LANGS).forEach(k => {
+    document.getElementById('check-' + k).style.display = k === lang ? '' : 'none';
+  });
   document.getElementById('langDropdown').classList.remove('open');
   render(lang);
 }
@@ -2020,7 +2176,7 @@ function render(lang){
   // Nav labels
   document.querySelectorAll('#navLinks a').forEach(a => {
     const key = a.dataset.nav;
-    const navFallback = { certs: lang === 'vi' ? 'Chứng Chỉ' : 'Certificates' };
+    const navFallback = { certs: { en: 'Certificates', vi: 'Chứng Chỉ', zh: '证书' }[lang] };
     const label = t.nav[key] || navFallback[key];
     if(label) a.textContent = label;
   });
@@ -2127,8 +2283,8 @@ function render(lang){
   // Contact
   document.getElementById('contactEyebrow').textContent = t.contact.eyebrow;
   document.getElementById('contactTitle').textContent = t.contact.title;
-  document.getElementById('certEyebrow').textContent = lang === 'vi' ? 'Thành Tích' : 'Credentials';
-  document.getElementById('certTitle').textContent = lang === 'vi' ? 'Chứng Chỉ' : 'Certificates';
+  document.getElementById('certEyebrow').textContent = { en: 'Credentials', vi: 'Thành Tích', zh: '资历认证' }[lang];
+  document.getElementById('certTitle').textContent = { en: 'Certificates', vi: 'Chứng Chỉ', zh: '证书' }[lang];
   document.getElementById('certListEyebrow').textContent = t.contact.certEye;
   document.getElementById('contInfoEyebrow').textContent = t.contact.contInfoEye;
   document.getElementById('certList').innerHTML = t.contact.certs.map(c => `
