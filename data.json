@@ -611,14 +611,14 @@
           ]
         },
         {
-          "num": "02 · Linux 操作系统",
-          "name": "Nginx Reverse Proxy & Web Server Cluster",
+          "num": "02 · 信息技术基础项目",
+          "name": "基于 NGINX 的企业 Web 系统网络基础设施设计与负载均衡解决方案部署",
           "cat": "Linux 操作系统",
-          "statusId": "SYS::LINUX_NET",
+          "statusId": "基础课程项目",
           "bullets": [
-            "搭建 Nginx 反向代理系统和 Web 服务器集群；Nginx 反向代理服务器作为中间层，负责转发客户端请求",
-            "高可用与负载均衡 —— 将流量分发至服务器 1 和服务器 2，保证高可用性",
-            "集中式服务：在单一网关/代理上集成 DHCP、DNS 和 FTP 等基础设施服务"
+            "构建 Nginx 反向代理系统及 Web 服务器集群，由 Nginx 作为中间层，负责将客户端请求进行路由转发。",
+            "高可用性与负载均衡：将网络流量分配至服务器 1 和服务器 2，以确保系统的高可用性。",
+            "集中式服务部署：在单一网关/代理服务器上集成 DHCP、DNS 和 FTP 等基础设施服务。"
           ],
           "stack": [
             "Linux",
