@@ -110,20 +110,20 @@
       "items": [
         {
           "date": "2026",
-          "org": "Green TG",
+          "org": "Green Tien Giang Company Limited",
           "role": "IT Support Intern",
-          "desc": "IT Support Intern – Công Ty TNHH Green TG – 3 months (2026)",
+          "desc": "IT Support Intern – Green Tien Giang Company Limited – 3 months (2026)",
           "tags": [
             "IT Support",
-            "Green TG",
+            "Green Tien Giang Company Limited",
             "3 Months"
           ]
         },
         {
           "date": "2026",
-          "org": "365EJSC",
+          "org": "365 Ecosystem Joint Stock Company",
           "role": "Backend Developer Intern",
-          "desc": "Backend Developer Intern – 365EJSC – 2 months",
+          "desc": "Backend Developer Intern – 365 Ecosystem Joint Stock Company – 2 months",
           "tags": [
             "Backend",
             "C#",
@@ -132,11 +132,11 @@
         },
         {
           "date": "09/2022 - 09/2026",
-          "org": "HUTECH",
+          "org": "Ho Chi Minh City University of Technology (HUTECH)",
           "role": "Student — Computer Networks",
           "desc": "Computer Networks major at HUTECH from January 2022 to April 2026. Focused on Linux administration, Cisco configuration, AWS cloud computing, and practical Python programming.",
           "tags": [
-            "HUTECH",
+            "Ho Chi Minh City University of Technology (HUTECH)",
             "Networking",
             "2022 – 2026"
           ]
