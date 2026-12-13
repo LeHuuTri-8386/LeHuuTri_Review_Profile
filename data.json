@@ -595,7 +595,7 @@
           "num": "01 · 信息技术专业毕业设计",
           "name": "安全对话式 AI 系统（带防护机制）",
           "cat": "信息技术专业毕业设计",
-          "statusId": "信息技术专业项目",
+          "statusId": "sys::AI_SECURE",
           "bullets": [
             " 使用 Python 和 Claude Sonnet 3.5 开发安全的 AI 聊天机器人系统。",
             " 实施 Guardrails 防护机制，用于检测和阻止提示词注入攻击、恶意内容及敏感个人信息（PII）泄露。",
