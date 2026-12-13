@@ -332,20 +332,20 @@
       "items": [
         {
           "date": "2026",
-          "org": "Green TG",
+          "org": "Công ty TNHH Green Tiền Giang",
           "role": "Thực Tập Sinh IT Support",
-          "desc": "Thực tập sinh IT Support – Công Ty TNHH Green TG – 3 tháng (2026)",
+          "desc": "Thực tập sinh IT Support – Công Ty TNHH Green Tiền Giang – 3 tháng (2026)",
           "tags": [
             "IT Support",
-            "Green TG",
+            "Công ty TNHH Green Tiền Giang",
             "3 Tháng"
           ]
         },
         {
           "date": "2026",
-          "org": "365 EJSC",
+          "org": "Công ty cổ phần Hệ Sinh Thái 365",
           "role": "Thực Tập Sinh Backend Developer",
-          "desc": "Thực tập sinh Backend Developer – 365EJSC – 2 tháng",
+          "desc": "Thực tập sinh Backend Developer – Công ty cổ phần Hệ Sinh Thái 365 – 2 tháng",
           "tags": [
             "Backend",
             "C#",
