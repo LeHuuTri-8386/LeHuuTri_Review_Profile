@@ -465,6 +465,7 @@ nav {
   100% { left: 100%; }
 }
 
+#certificates { background: var(--panel); }
 #about { background: var(--white); }
 
 .about-grid {
@@ -577,22 +578,31 @@ nav {
   100% { top: 100%; opacity: 0; }
 }
 
-.exp-grid { display: grid; grid-template-columns: 190px 1fr; gap: 0; }
-.exp-timeline { display: flex; flex-direction: column; position: relative; }
-.exp-timeline::after {
+/* ===== Experience: each row = date column + content (always aligned) ===== */
+.exp-grid { position: relative; }
+.exp-grid::after {
   content: '';
-  position: absolute; right: 0; top: 0; bottom: 0;
+  position: absolute;
+  left: 190px; top: 0; bottom: 0;
   width: 1px; background: var(--border);
 }
+.exp-row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  padding-bottom: 44px;
+}
+.exp-row:last-child { padding-bottom: 0; }
+
 .timeline-pulse {
   position: absolute;
-  right: -2px;
+  left: 188px;
   width: 5px; height: 70px;
   background: linear-gradient(to bottom, transparent, var(--teal), transparent);
   box-shadow: 0 0 8px rgba(26,188,156,0.8);
   border-radius: 2px;
   animation: timeline-flow var(--sweep-section) linear infinite;
   pointer-events: none;
+  z-index: 1;
 }
 @keyframes timeline-flow {
   0%   { top: -70px; opacity: 0; }
@@ -601,10 +611,9 @@ nav {
   100% { top: 100%; opacity: 0; }
 }
 .timeline-item {
-  padding: 0 28px 44px 0;
+  padding: 0 28px 0 0;
   text-align: right; position: relative;
 }
-.timeline-item:last-child { padding-bottom: 0; }
 .t-date {
   font-family: 'Times New Roman', Times, serif;
   font-size: 11px; color: var(--teal-dk); letter-spacing: 0.06em; margin-bottom: 4px;
@@ -637,31 +646,28 @@ nav {
   border: 1px solid var(--teal);
   animation: dot-ping var(--pulse-duration) ease-out infinite;
 }
-.timeline-item:nth-child(1) .timeline-dot::after { animation-delay: 0s; }
-.timeline-item:nth-child(2) .timeline-dot::after { animation-delay: 0.6s; }
-.timeline-item:nth-child(3) .timeline-dot::after { animation-delay: 1.2s; }
+.exp-row:nth-child(2) .timeline-dot::after { animation-delay: 0s; }
+.exp-row:nth-child(3) .timeline-dot::after { animation-delay: 0.6s; }
+.exp-row:nth-child(4) .timeline-dot::after { animation-delay: 1.2s; }
 @keyframes dot-ping {
   0%   { transform: scale(1);   opacity: 0.8; }
   100% { transform: scale(2.8); opacity: 0; }
 }
 
-.exp-content { padding-left: 40px; }
 .exp-block {
-  padding-bottom: 44px;
+  margin-left: 40px;
   padding-left: 18px;
   position: relative;
   transition: transform 0.3s;
 }
-.exp-block:last-child { padding-bottom: 0; }
 .exp-block::before {
   content: '';
   position: absolute;
-  left: 0; top: 4px; bottom: 48px;
+  left: 0; top: 4px; bottom: 0;
   width: 2px;
   background: rgba(26,188,156,0.15);
   transition: background 0.3s, box-shadow 0.3s, width 0.3s;
 }
-.exp-block:last-child::before { bottom: 4px; }
 .exp-block:hover {
   transform: translateX(4px);
 }
@@ -1057,32 +1063,23 @@ footer {
   .nav-links li:last-child a { border-bottom: none; }
   .nav-links a::after { display: none; }
 
-  .exp-grid { display: flex; flex-direction: column; }
-  .exp-timeline, .exp-content { display: contents; }
-  .exp-timeline::after { display: none; }
-  .timeline-dot { display: none; }
-  .timeline-pulse { display: none; }
-  .timeline-item {
-    text-align: left;
-    padding: 0 0 6px 0;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  .timeline-item:nth-child(1) { order: 1; }
-  .timeline-item:nth-child(2) { order: 3; }
-  .timeline-item:nth-child(3) { order: 5; }
-  .exp-content { padding-left: 0; }
-  .exp-content .exp-block:nth-child(1) { order: 2; }
-  .exp-content .exp-block:nth-child(2) { order: 4; }
-  .exp-content .exp-block:nth-child(3) { order: 6; }
-  .exp-block {
+  /* Experience on mobile: stacked rows, date above its own content */
+  .exp-grid::after, .timeline-pulse, .timeline-dot { display: none; }
+  .exp-row {
+    display: block;
     padding-bottom: 28px;
     margin-bottom: 24px;
     border-bottom: 1px solid var(--border);
   }
-  .exp-block::before { bottom: 32px; }
-  .exp-block:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .exp-row:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .timeline-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-align: left;
+    padding: 0 0 6px;
+  }
+  .exp-block { margin-left: 0; }
 }
 @media (max-width: 560px) {
   .skills-grid, .proj-grid { grid-template-columns: 1fr; }
@@ -1161,6 +1158,7 @@ footer {
   .exp-tag,
   .info-table::after,
   .info-label::before,
+  #certificates::after,
   #about::after,
   #skills::after,
   #strengths::after,
@@ -1305,11 +1303,11 @@ footer {
 .sec-eyebrow::before { content: '[ '; color: rgba(26,188,156,0.45); }
 .sec-eyebrow::after  { content: ' ]'; color: rgba(26,188,156,0.45); }
 
-#about, #skills, #strengths, #contact {
+#certificates, #about, #skills, #strengths, #contact {
   position: relative;
   overflow: hidden;
 }
-#about::before, #skills::before, #strengths::before, #contact::before {
+#certificates::before, #about::before, #skills::before, #strengths::before, #contact::before {
   content: '';
   position: absolute; inset: 0;
   background-image:
@@ -1319,7 +1317,7 @@ footer {
   pointer-events: none;
   z-index: 0;
 }
-#about::after, #skills::after, #strengths::after, #contact::after {
+#certificates::after, #about::after, #skills::after, #strengths::after, #contact::after {
   content: '';
   position: absolute;
   left: 0; right: 0;
@@ -1330,11 +1328,12 @@ footer {
   pointer-events: none;
   z-index: 0;
 }
+#certificates::after { animation-delay: calc(var(--stagger-step) * 5); }
 #about::after     { animation-delay: calc(var(--stagger-step) * 0); }
 #skills::after    { animation-delay: calc(var(--stagger-step) * 1); }
 #strengths::after { animation-delay: calc(var(--stagger-step) * 2); }
 #contact::after   { animation-delay: calc(var(--stagger-step) * 3); }
-#about > .container, #skills > .container, #strengths > .container, #contact > .container {
+#certificates > .container, #about > .container, #skills > .container, #strengths > .container, #contact > .container {
   position: relative;
   z-index: 1;
 }
@@ -1363,6 +1362,36 @@ footer {
   0%, 100% { opacity: 0.3; box-shadow: 0 0 2px rgba(26,188,156,0.4); }
   50%      { opacity: 1;   box-shadow: 0 0 6px rgba(26,188,156,0.9); }
 }
+
+/* ================= Desktop / Laptop optimization ================= */
+@media (min-width: 901px) {
+  .container { max-width: 1200px; padding: 0 48px; }
+  .hero-left { padding: 80px clamp(40px, 5vw, 96px); }
+  .info-panel { max-width: 560px; }
+  .portrait-wrap {
+    width: clamp(220px, 20vw, 300px);
+    height: clamp(260px, 24vw, 360px);
+  }
+  .section { padding: 96px 0; }
+  .sec-title { font-size: 40px; }
+  .about-text { font-size: 16px; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .proj-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { gap: 18px; }
+  nav { padding: 0 28px; }
+}
+@media (min-width: 1440px) {
+  .container { max-width: 1320px; }
+  body { font-size: 16px; }
+  .exp-grid::after { left: 220px; }
+  .timeline-pulse { left: 218px; }
+  .exp-row { grid-template-columns: 220px 1fr; }
+  .proj-grid { gap: 28px; }
+}
+
+/* ===== Certificates slider section (above About) ===== */
+#certificates .slider { margin: 0 auto; max-width: 760px; }
 </style>
 </head>
 <body>
@@ -1374,6 +1403,7 @@ footer {
   </div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#home" class="active" data-nav="home">Home</a></li>
+    <li><a href="#certificates" data-nav="certs">Certificates</a></li>
     <li><a href="#about" data-nav="about">About</a></li>
     <li><a href="#skills" data-nav="skills">Skills</a></li>
     <li><a href="#strengths" data-nav="strengths">Strengths</a></li>
@@ -1448,6 +1478,17 @@ footer {
   </div>
 </section>
 
+<section id="certificates" class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow" id="certEyebrow">Credentials</div>
+      <div class="sec-title" id="certTitle">Certifications</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="slider" id="certSlider"></div>
+  </div>
+</section>
+
 <section id="about" class="section">
   <div class="container">
     <div class="sec-header">
@@ -1491,12 +1532,7 @@ footer {
       <div class="sec-title" id="expTitle">Experience</div>
       <div class="sec-line"></div>
     </div>
-    <div class="exp-grid">
-      <div class="exp-timeline" id="expTimeline">
-        <div class="timeline-pulse"></div>
-      </div>
-      <div class="exp-content" id="expContent"></div>
-    </div>
+    <div class="exp-grid" id="expGrid"></div>
   </div>
 </section>
 
@@ -1520,9 +1556,8 @@ footer {
     </div>
     <div class="contact-grid">
       <div>
-        <div class="sec-eyebrow" style="margin-bottom:20px" id="certEyebrow">Certifications</div>
+        <div class="sec-eyebrow" style="margin-bottom:20px" id="certListEyebrow">Certifications</div>
         <ul class="cert-list" id="certList"></ul>
-        <div class="slider" id="certSlider"></div>
       </div>
       <div>
         <div class="sec-eyebrow" style="margin-bottom:20px" id="contInfoEyebrow">Contact Info</div>
@@ -1944,7 +1979,9 @@ function render(lang){
   // Nav labels
   document.querySelectorAll('#navLinks a').forEach(a => {
     const key = a.dataset.nav;
-    if(t.nav[key]) a.textContent = t.nav[key];
+    const navFallback = { certs: lang === 'vi' ? 'Chứng Chỉ' : 'Certificates' };
+    const label = t.nav[key] || navFallback[key];
+    if(label) a.textContent = label;
   });
 
   // Hero
@@ -2003,21 +2040,21 @@ function render(lang){
     <li class="strength-item hvr-float-shadow-after">${esc(it)}</li>
   `).join('');
 
-  // Experience
+  // Experience (each row keeps its date + content together)
   document.getElementById('expEyebrow').textContent = t.experience.eyebrow;
   document.getElementById('expTitle').textContent = t.experience.title;
-  document.getElementById('expTimeline').innerHTML = '<div class="timeline-pulse"></div>' + t.experience.items.map(it => `
-    <div class="timeline-item">
-      <div class="t-date">${esc(it.date)}</div>
-      <div class="t-org">${esc(it.org)}</div>
-      <div class="timeline-dot"></div>
-    </div>
-  `).join('');
-  document.getElementById('expContent').innerHTML = t.experience.items.map(it => `
-    <div class="exp-block">
-      <div class="exp-role">${esc(it.role)}</div>
-      <div class="exp-desc">${esc(it.desc)}</div>
-      <div class="exp-tags">${it.tags.map(tag => `<span class="exp-tag">${esc(tag)}</span>`).join('')}</div>
+  document.getElementById('expGrid').innerHTML = '<div class="timeline-pulse"></div>' + t.experience.items.map(it => `
+    <div class="exp-row">
+      <div class="timeline-item">
+        <div class="t-date">${esc(it.date)}</div>
+        <div class="t-org">${esc(it.org)}</div>
+        <div class="timeline-dot"></div>
+      </div>
+      <div class="exp-block">
+        <div class="exp-role">${esc(it.role)}</div>
+        <div class="exp-desc">${esc(it.desc)}</div>
+        <div class="exp-tags">${it.tags.map(tag => `<span class="exp-tag">${esc(tag)}</span>`).join('')}</div>
+      </div>
     </div>
   `).join('');
 
@@ -2049,7 +2086,9 @@ function render(lang){
   // Contact
   document.getElementById('contactEyebrow').textContent = t.contact.eyebrow;
   document.getElementById('contactTitle').textContent = t.contact.title;
-  document.getElementById('certEyebrow').textContent = t.contact.certEye;
+  document.getElementById('certEyebrow').textContent = lang === 'vi' ? 'Thành Tích' : 'Credentials';
+  document.getElementById('certTitle').textContent = lang === 'vi' ? 'Chứng Chỉ' : 'Certificates';
+  document.getElementById('certListEyebrow').textContent = t.contact.certEye;
   document.getElementById('contInfoEyebrow').textContent = t.contact.contInfoEye;
   document.getElementById('certList').innerHTML = t.contact.certs.map(c => `
     <li class="cert-item hvr-float-shadow">
