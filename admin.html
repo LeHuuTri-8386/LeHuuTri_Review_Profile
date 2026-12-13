@@ -61,6 +61,7 @@
   .btn.primary:hover{background:var(--teal-dk);}
   .btn.danger{border-color:#e0575b; color:#e0575b;}
   .btn.danger:hover{background:#e0575b; color:#fff;}
+  .btn.sm{padding:6px 12px; font-size:12px;}
 
   #statusBar{
     padding:10px 28px; font-size:13px; letter-spacing:0.02em;
@@ -137,6 +138,19 @@
   }
   .gal-upload:hover{background:rgba(26,188,156,0.12);}
   .gal-upload input{display:none;}
+
+  /* Icon uploader (skills / certificates / contact icons) */
+  .icon-row{display:flex; gap:14px; align-items:center;}
+  .icon-prev{
+    width:56px; height:56px; flex-shrink:0; padding:6px;
+    border:1px solid var(--border); background:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:26px;
+  }
+  .icon-prev img{max-width:100%; max-height:100%; object-fit:contain; display:block;}
+  .icon-tools{flex:1; display:flex; flex-direction:column; gap:8px; min-width:0;}
+  .icon-btns{display:flex; gap:8px; flex-wrap:wrap;}
+  .icon-btns label.btn{display:inline-block;}
+  .icon-btns input[type=file]{display:none;}
 
   .hint{font-size:12px; color:var(--muted); margin-top:4px;}
   footer.admin-footer{text-align:center; padding:30px; font-size:12px; color:var(--muted);}
@@ -755,6 +769,24 @@ async function compressImage(file, maxSide = 1800, quality = 0.85){
   }
 }
 
+/* Icons: shrink to max 256px but keep PNG transparency (SVG is left untouched) */
+async function resizeIcon(file, maxSide = 256){
+  if(file.type === "image/svg+xml") return file;
+  try{
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(bmp.width * scale));
+    c.height = Math.max(1, Math.round(bmp.height * scale));
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, "image/png"));
+    if(!blob) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".png", { type: "image/png" });
+  } catch(e){
+    return file;
+  }
+}
+
 async function uploadToRepo(file, compress){
   const cfg = getConfigFromForm();
   if(!cfg.token) throw new Error("Chưa nhập GitHub Token — không thể upload ảnh.");
@@ -830,6 +862,92 @@ function renderImageField(key, label){
   });
   up.appendChild(input);
   wrap.appendChild(up);
+  return wrap;
+}
+
+/* ============ Icon field (skills / certificates / contact) ============ */
+function isImageSrc(v){
+  v = String(v || "").trim();
+  return /^(https?:\/\/|images\/|\/|data:image)/i.test(v) || /\.(png|jpe?g|gif|webp|svg)$/i.test(v);
+}
+
+function renderIconField(value, path, label){
+  const wrap = document.createElement("div");
+  wrap.className = "field-row";
+  const lb = document.createElement("label");
+  lb.className = "field-label";
+  lb.textContent = label;
+  wrap.appendChild(lb);
+
+  const row = document.createElement("div");
+  row.className = "icon-row";
+
+  const prev = document.createElement("div");
+  prev.className = "icon-prev";
+  function paintPreview(v){
+    prev.innerHTML = "";
+    if(isImageSrc(v)){
+      const img = document.createElement("img");
+      img.src = v;
+      img.alt = "";
+      prev.appendChild(img);
+    } else {
+      prev.textContent = v || "—";
+    }
+  }
+  paintPreview(value);
+
+  const tools = document.createElement("div");
+  tools.className = "icon-tools";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = value || "";
+  input.placeholder = "Đường dẫn ảnh / URL (hoặc emoji)";
+  input.addEventListener("input", () => {
+    setDeep(siteData, path, input.value);
+    paintPreview(input.value);
+  });
+
+  const btns = document.createElement("div");
+  btns.className = "icon-btns";
+
+  const upLabel = document.createElement("label");
+  upLabel.className = "btn sm";
+  upLabel.textContent = isImageSrc(value) ? "⭱ Đổi ảnh icon" : "⭱ Tải ảnh icon";
+  const file = document.createElement("input");
+  file.type = "file";
+  file.accept = "image/png,image/jpeg,image/webp,image/svg+xml,image/gif";
+  file.addEventListener("change", async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if(!f) return;
+    setStatus("Đang upload icon " + f.name + "...", "info");
+    try{
+      const small = await resizeIcon(f);
+      const p = await uploadToRepo(small, false);
+      setDeep(siteData, path, p);
+      renderAllTabs();
+      setStatus('Đã upload icon. Bấm "Lưu & Xuất bản" để cập nhật trang chính.', "ok");
+    } catch(err){
+      setStatus("Lỗi upload icon: " + err.message, "err");
+    }
+  });
+  upLabel.appendChild(file);
+
+  const clr = document.createElement("button");
+  clr.type = "button";
+  clr.className = "btn sm danger";
+  clr.textContent = "Xoá icon";
+  clr.addEventListener("click", () => {
+    setDeep(siteData, path, "");
+    renderAllTabs();
+  });
+
+  btns.append(upLabel, clr);
+  tools.append(input, btns);
+  row.append(prev, tools);
+  wrap.appendChild(row);
   return wrap;
 }
 
@@ -920,6 +1038,11 @@ function getDeep(root, path){
 }
 
 function renderNode(value, path, keyLabel){
+  // Any field named "icon" (skills, certificates) gets the image uploader
+  if(typeof value === "string" && keyLabel === "icon"){
+    return renderIconField(value, path, "Icon (ảnh)");
+  }
+
   if(typeof value === "string"){
     const wrapper = document.createElement("div");
     wrapper.className = "field-row";
@@ -1043,9 +1166,18 @@ function renderNode(value, path, keyLabel){
   return fallback;
 }
 
+const SHARED_ICON_FIELDS = {
+  iconPhone:   "Icon điện thoại (mục Liên hệ)",
+  iconEmail:   "Icon email (mục Liên hệ)",
+  iconAddress: "Icon địa chỉ (mục Liên hệ)"
+};
+
 function renderAllTabs(){
   siteData.shared = siteData.shared || {};
   siteData.shared.gallery = Array.isArray(siteData.shared.gallery) ? siteData.shared.gallery : [];
+  Object.keys(SHARED_ICON_FIELDS).forEach(k => {
+    if(typeof siteData.shared[k] !== "string") siteData.shared[k] = "";
+  });
 
   const genPanel = document.getElementById("panel-general");
   genPanel.innerHTML = "";
@@ -1062,6 +1194,7 @@ function renderAllTabs(){
   Object.keys(sharedRest).forEach(k => {
     if(k === "photoUrl") fs.appendChild(renderImageField(k, "Ảnh chân dung"));
     else if(k === "qrZaloUrl") fs.appendChild(renderImageField(k, "Ảnh QR Zalo"));
+    else if(SHARED_ICON_FIELDS[k]) fs.appendChild(renderIconField(sharedRest[k], ["shared", k], SHARED_ICON_FIELDS[k]));
     else fs.appendChild(renderNode(sharedRest[k], ["shared", k], k));
   });
   genPanel.appendChild(fs);
