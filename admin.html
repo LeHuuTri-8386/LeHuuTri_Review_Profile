@@ -1199,6 +1199,10 @@ function renderHeroVideoBox(){
   return renderVideoBox("heroVideo", "heroOverlay", "Video nền phần giới thiệu đầu trang (khối chữ bên trái)",
     "Video tự phát, lặp lại, không tiếng. Nên dùng MP4 (H.264) 720p–1080p, dài 10–20 giây, dưới 15 MB để trang tải nhanh. Chữ và thông tin sẽ hiện đè lên video.");
 }
+function renderProjectsVideoBox(){
+  return renderVideoBox("projectsVideo", "projectsOverlay", "Video nền mục Dự án (Course Projects)",
+    "Video chạy phía sau các thẻ dự án, tự phát, lặp lại, không tiếng. Các thẻ dự án sẽ trong mờ để thấy video; độ tối gợi ý 45–65 để chữ dễ đọc.");
+}
 function renderPortraitVideoBox(){
   return renderVideoBox("portraitVideo", "portraitOverlay", "Video nền khu vực ảnh chân dung (bên phải / bên dưới)",
     "Video nằm phía sau ảnh chân dung, tự phát, lặp lại, không tiếng. Nên dùng video tối, hiệu ứng công nghệ; độ tối gợi ý 25–40. Ảnh chân dung nên là PNG đã tách nền để nổi bật trên video.");
@@ -1462,6 +1466,8 @@ function renderAllTabs(){
   if(typeof siteData.shared.heroVideo !== "string") siteData.shared.heroVideo = "";
   if(!Array.isArray(siteData.shared.expLogos)) siteData.shared.expLogos = [];
   if(typeof siteData.shared.heroOverlay !== "number") siteData.shared.heroOverlay = 55;
+  if(typeof siteData.shared.projectsVideo !== "string") siteData.shared.projectsVideo = "";
+  if(typeof siteData.shared.projectsOverlay !== "number") siteData.shared.projectsOverlay = 55;
   if(typeof siteData.shared.portraitVideo !== "string") siteData.shared.portraitVideo = "";
   if(typeof siteData.shared.portraitOverlay !== "number") siteData.shared.portraitOverlay = 30;
 
@@ -1469,12 +1475,13 @@ function renderAllTabs(){
   genPanel.innerHTML = "";
   genPanel.appendChild(renderHeroVideoBox());
   genPanel.appendChild(renderPortraitVideoBox());
+  genPanel.appendChild(renderProjectsVideoBox());
   genPanel.appendChild(renderGalleryBox());
   genPanel.appendChild(renderExpLogosBox());
 
   // Other shared fields (gallery is managed by the uploader above)
   const sharedRest = {};
-  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery" && k !== "heroVideo" && k !== "heroOverlay" && k !== "portraitVideo" && k !== "portraitOverlay" && k !== "expLogos") sharedRest[k] = siteData.shared[k]; });
+  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery" && k !== "heroVideo" && k !== "heroOverlay" && k !== "portraitVideo" && k !== "portraitOverlay" && k !== "projectsVideo" && k !== "projectsOverlay" && k !== "expLogos") sharedRest[k] = siteData.shared[k]; });
   const fs = document.createElement("fieldset");
   fs.className = "node-obj";
   const legend = document.createElement("legend");
