@@ -929,12 +929,12 @@ async function resizeIcon(file, maxSide = 256){
   }
 }
 
-async function uploadToRepo(file, compress){
+async function uploadToRepo(file, compress, folder){
   const cfg = getConfigFromForm();
   if(!cfg.token) throw new Error("Chưa nhập GitHub Token — không thể upload ảnh.");
   if(compress) file = await compressImage(file);
   const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
-  const path = "images/" + Date.now() + "-" + safe;
+  const path = (folder || "images") + "/" + Date.now() + "-" + safe;
   const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
     method: "PUT",
     headers: {
@@ -1091,6 +1091,108 @@ function renderIconField(value, path, label){
   row.append(prev, tools);
   wrap.appendChild(row);
   return wrap;
+}
+
+/* ============ Hero background video ============ */
+const MAX_VIDEO_MB = 50;
+
+function renderHeroVideoBox(){
+  const box = document.createElement("fieldset");
+  box.className = "node-obj";
+  const legend = document.createElement("legend");
+  legend.textContent = "Video nền phần giới thiệu đầu trang";
+  box.appendChild(legend);
+
+  const cur = siteData.shared.heroVideo || "";
+
+  if(cur){
+    const v = document.createElement("video");
+    v.src = cur;
+    v.muted = true;
+    v.controls = true;
+    v.playsInline = true;
+    v.style.cssText = "width:100%;max-height:220px;background:#000;display:block;margin-bottom:10px;";
+    box.appendChild(v);
+  }
+
+  const urlRow = document.createElement("div");
+  urlRow.className = "field-row";
+  const lb = document.createElement("label");
+  lb.className = "field-label";
+  lb.textContent = "Đường dẫn / URL video (mp4, webm)";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = cur;
+  input.placeholder = "videos/... hoặc https://...";
+  input.addEventListener("change", () => {
+    siteData.shared.heroVideo = input.value.trim();
+    renderAllTabs();
+  });
+  urlRow.append(lb, input);
+  box.appendChild(urlRow);
+
+  const up = document.createElement("label");
+  up.className = "gal-upload";
+  up.textContent = cur ? "Đổi video" : "+ Chọn video để upload";
+  const file = document.createElement("input");
+  file.type = "file";
+  file.accept = "video/mp4,video/webm";
+  file.addEventListener("change", async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if(!f) return;
+    if(!/^video\/(mp4|webm)$/.test(f.type)){
+      setStatus("Chỉ hỗ trợ video MP4 hoặc WebM (video .mov từ iPhone hãy xuất sang MP4).", "err");
+      return;
+    }
+    if(f.size > MAX_VIDEO_MB * 1024 * 1024){
+      setStatus(`Video quá nặng (${(f.size/1048576).toFixed(1)} MB). Hãy nén xuống dưới ${MAX_VIDEO_MB} MB (khuyên dùng dưới 15 MB).`, "err");
+      return;
+    }
+    setStatus(`Đang upload video ${f.name} (${(f.size/1048576).toFixed(1)} MB)... vui lòng chờ`, "info");
+    try{
+      siteData.shared.heroVideo = await uploadToRepo(f, false, "videos");
+      renderAllTabs();
+      setStatus('Đã upload video. Bấm "Lưu & Xuất bản" để cập nhật trang chính.', "ok");
+    } catch(err){
+      setStatus("Lỗi upload video: " + err.message, "err");
+    }
+  });
+  up.appendChild(file);
+  box.appendChild(up);
+
+  const ovRow = document.createElement("div");
+  ovRow.className = "field-row";
+  ovRow.style.marginTop = "14px";
+  const ovLb = document.createElement("label");
+  ovLb.className = "field-label";
+  ovLb.textContent = "Độ tối lớp phủ trên video (0–90, càng cao chữ càng dễ đọc)";
+  const ovIn = document.createElement("input");
+  ovIn.type = "number";
+  ovIn.min = 0; ovIn.max = 90; ovIn.step = 5;
+  ovIn.value = siteData.shared.heroOverlay;
+  ovIn.addEventListener("input", () => { siteData.shared.heroOverlay = Number(ovIn.value); });
+  ovRow.append(ovLb, ovIn);
+  box.appendChild(ovRow);
+
+  if(cur){
+    const rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "btn sm danger";
+    rm.style.marginTop = "12px";
+    rm.textContent = "Gỡ video (quay lại nền mặc định)";
+    rm.addEventListener("click", () => {
+      siteData.shared.heroVideo = "";
+      renderAllTabs();
+    });
+    box.appendChild(rm);
+  }
+
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = "Video tự phát, lặp lại, không tiếng. Nên dùng MP4 (H.264) 720p–1080p, dài 10–20 giây, dưới 15 MB để trang tải nhanh. Chữ và thông tin sẽ hiện đè lên video.";
+  box.appendChild(hint);
+  return box;
 }
 
 function renderGalleryBox(){
@@ -1321,14 +1423,17 @@ function renderAllTabs(){
   Object.keys(SHARED_ICON_FIELDS).forEach(k => {
     if(typeof siteData.shared[k] !== "string") siteData.shared[k] = "";
   });
+  if(typeof siteData.shared.heroVideo !== "string") siteData.shared.heroVideo = "";
+  if(typeof siteData.shared.heroOverlay !== "number") siteData.shared.heroOverlay = 55;
 
   const genPanel = document.getElementById("panel-general");
   genPanel.innerHTML = "";
+  genPanel.appendChild(renderHeroVideoBox());
   genPanel.appendChild(renderGalleryBox());
 
   // Other shared fields (gallery is managed by the uploader above)
   const sharedRest = {};
-  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery") sharedRest[k] = siteData.shared[k]; });
+  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery" && k !== "heroVideo" && k !== "heroOverlay") sharedRest[k] = siteData.shared[k]; });
   const fs = document.createElement("fieldset");
   fs.className = "node-obj";
   const legend = document.createElement("legend");
