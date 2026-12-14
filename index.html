@@ -1493,6 +1493,18 @@ footer {
 }
 .hero-right.has-video .portrait-dots { opacity: 0.9; }
 
+/* ===== Projects section video background ===== */
+#portfolio { isolation: isolate; }
+#portfolio > .hero-bg-video,
+#portfolio > .hero-video-overlay { z-index: -1; }
+#portfolio.has-video .proj-card {
+  background: rgba(10,14,18,0.72);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+#portfolio.has-video .sec-title,
+#portfolio.has-video .sec-eyebrow { text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
+
 /* ===== Certificates slider section (above About) ===== */
 #certificates .slider { margin: 0 auto; max-width: 760px; }
 </style>
@@ -1652,6 +1664,8 @@ footer {
 </section>
 
 <section id="portfolio" class="section">
+  <video class="hero-bg-video" id="projectsVideo" autoplay muted loop playsinline preload="auto" style="display:none"></video>
+  <div class="hero-video-overlay" id="projectsVideoOverlay" style="display:none"></div>
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow" id="projEyebrow">What I Built</div>
@@ -2146,6 +2160,7 @@ function applyShared(){
 
   applyVideo('heroVideo', 'heroOverlay', 'heroVideo', 'heroVideoOverlay', 'heroLeft', 55);
   applyVideo('portraitVideo', 'portraitOverlay', 'portraitVideo', 'portraitVideoOverlay', 'heroRight', 30);
+  applyVideo('projectsVideo', 'projectsOverlay', 'projectsVideo', 'projectsVideoOverlay', 'portfolio', 55);
 }
 
 /* Background video for a hero panel (uploaded from admin) */
