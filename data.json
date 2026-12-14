@@ -16,7 +16,12 @@
     "iconEmail": "images/1797177419873-img-0767.png",
     "iconAddress": "images/1797177721728-img-0768.png",
     "heroVideo": "videos/1797213474652-snaptik.vn-7718972555620650241.mp4",
-    "heroOverlay": 55
+    "heroOverlay": 55,
+    "expLogos": [
+      "images/1797236747108-img-0784.png",
+      "images/1797236767703-img-0783.png",
+      "images/1797236779034-img-0785.png"
+    ]
   },
   "en": {
     "nav": {
