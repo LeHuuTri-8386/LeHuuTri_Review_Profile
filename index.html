@@ -676,6 +676,21 @@ nav {
   width: 3px;
   box-shadow: 0 0 8px rgba(26,188,156,0.6);
 }
+/* Company logo next to the role title (uploaded from admin) */
+.exp-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.exp-head .exp-role { margin-bottom: 0; min-width: 0; }
+.exp-logo {
+  flex: 0 0 auto;
+  width: auto; height: auto;
+  max-width: 96px; max-height: 56px;
+  object-fit: contain;
+  display: block;
+}
+@media (max-width: 560px) {
+  .exp-head { gap: 10px; }
+  .exp-logo { max-width: 72px; max-height: 44px; }
+}
+
 .exp-role {
   font-family: 'Times New Roman', Times, serif;
   font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 10px;
@@ -2294,7 +2309,9 @@ function render(lang){
   // Experience (each row keeps its date + content together)
   document.getElementById('expEyebrow').textContent = t.experience.eyebrow;
   document.getElementById('expTitle').textContent = t.experience.title;
-  document.getElementById('expGrid').innerHTML = '<div class="timeline-pulse"></div>' + t.experience.items.map(it => `
+  document.getElementById('expGrid').innerHTML = '<div class="timeline-pulse"></div>' + t.experience.items.map((it, idx) => {
+    const logo = String((s.expLogos || [])[idx] || '').trim();
+    return `
     <div class="exp-row">
       <div class="timeline-item">
         <div class="t-date">${esc(it.date)}</div>
@@ -2302,12 +2319,15 @@ function render(lang){
         <div class="timeline-dot"></div>
       </div>
       <div class="exp-block">
-        <div class="exp-role">${esc(it.role)}</div>
+        <div class="exp-head">
+          ${logo ? `<img class="exp-logo" src="${esc(logo)}" alt="${esc(it.org)}">` : ''}
+          <div class="exp-role">${esc(it.role)}</div>
+        </div>
         <div class="exp-desc">${esc(it.desc)}</div>
         <div class="exp-tags">${it.tags.map(tag => `<span class="exp-tag">${esc(tag)}</span>`).join('')}</div>
       </div>
     </div>
-  `).join('');
+  `;}).join('');
 
   // Projects
   document.getElementById('projEyebrow').textContent = t.projects.eyebrow;
