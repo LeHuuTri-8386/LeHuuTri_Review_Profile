@@ -341,9 +341,16 @@ nav {
   width: 100%; height: 100%;
   object-fit: cover; object-position: center top;
   display: block;
-  /* soft fade at the bottom so the cut-out blends into the panel */
-  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+}
+/* teal baseline: makes the flat bottom edge of the cut-out look intentional */
+.portrait-bg::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  box-shadow: 0 0 10px rgba(26,188,156,0.6);
+  z-index: 2;
 }
 .portrait-accent {
   position: absolute;
