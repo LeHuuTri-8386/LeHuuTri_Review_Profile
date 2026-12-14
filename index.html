@@ -333,14 +333,17 @@ nav {
 }
 .portrait-bg {
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, #e8eaed 0%, #d0d4db 100%);
-  border: 1px solid var(--border);
+  background: none;            /* cut-out portrait: no grey backdrop */
+  border: none;
   overflow: hidden;
 }
 .portrait-bg img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: center top;
   display: block;
+  /* soft fade at the bottom so the cut-out blends into the panel */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
 }
 .portrait-accent {
   position: absolute;
