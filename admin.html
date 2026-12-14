@@ -1416,6 +1416,33 @@ const SHARED_ICON_FIELDS = {
   iconAddress: "Icon địa chỉ (mục Liên hệ)"
 };
 
+/* ============ Company logos for the Experience section ============ */
+function renderExpLogosBox(){
+  const en = (siteData.en.experience || {}).items || [];
+  const vi = (siteData.vi.experience || {}).items || [];
+  const zh = (siteData.zh.experience || {}).items || [];
+  const n = Math.max(en.length, vi.length, zh.length);
+  while(siteData.shared.expLogos.length < n) siteData.shared.expLogos.push("");
+
+  const box = document.createElement("fieldset");
+  box.className = "node-obj";
+  const legend = document.createElement("legend");
+  legend.textContent = "Logo công ty (mục Kinh nghiệm)";
+  box.appendChild(legend);
+
+  for(let i = 0; i < n; i++){
+    const it = en[i] || vi[i] || zh[i] || {};
+    const name = [it.org, it.role].filter(Boolean).join(" — ");
+    box.appendChild(renderIconField(siteData.shared.expLogos[i] || "", ["shared", "expLogos", i], `#${i + 1} ${name}`));
+  }
+
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = "Logo theo đúng thứ tự các mục Kinh nghiệm, dùng chung cho mọi ngôn ngữ. Nên dùng PNG/SVG nền trong suốt; logo hiện cạnh tên vị trí, cao tối đa 56px, giữ nguyên tỉ lệ. Thêm mục kinh nghiệm mới thì ô logo mới sẽ xuất hiện ở đây.";
+  box.appendChild(hint);
+  return box;
+}
+
 function renderAllTabs(){
   siteData.shared = siteData.shared || {};
   if(!siteData.zh) siteData.zh = JSON.parse(JSON.stringify(DEFAULT_DATA.zh));
@@ -1424,16 +1451,18 @@ function renderAllTabs(){
     if(typeof siteData.shared[k] !== "string") siteData.shared[k] = "";
   });
   if(typeof siteData.shared.heroVideo !== "string") siteData.shared.heroVideo = "";
+  if(!Array.isArray(siteData.shared.expLogos)) siteData.shared.expLogos = [];
   if(typeof siteData.shared.heroOverlay !== "number") siteData.shared.heroOverlay = 55;
 
   const genPanel = document.getElementById("panel-general");
   genPanel.innerHTML = "";
   genPanel.appendChild(renderHeroVideoBox());
   genPanel.appendChild(renderGalleryBox());
+  genPanel.appendChild(renderExpLogosBox());
 
   // Other shared fields (gallery is managed by the uploader above)
   const sharedRest = {};
-  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery" && k !== "heroVideo" && k !== "heroOverlay") sharedRest[k] = siteData.shared[k]; });
+  Object.keys(siteData.shared).forEach(k => { if(k !== "gallery" && k !== "heroVideo" && k !== "heroOverlay" && k !== "expLogos") sharedRest[k] = siteData.shared[k]; });
   const fs = document.createElement("fieldset");
   fs.className = "node-obj";
   const legend = document.createElement("legend");
